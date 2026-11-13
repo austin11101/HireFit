@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | HF-DB-003 |
 | Version | 1.0 |
-| Status | Initial Draft — Pending Review and Approval |
+| Status | Approved by Product Owner — Technical Lead and Security / Privacy Review Pending |
 | Product | HireFit — AI-Powered CV & Job Matching Platform |
 | Database | PostgreSQL 18 |
 | Related Documents | HF-DB-001, HF-DB-002, HF-ARCH-001, HF-SEC-001, HF-ME-001 |
@@ -837,7 +837,7 @@ RLS must be enabled only after the application transaction and connection lifecy
 
 ## 20. Approval Criteria
 
-HF-DB-003 may be approved when:a
+HF-DB-003 may be approved when:
 
 - Composite relationships are validated.
 - Application and assessment ownership is enforceable.
@@ -852,8 +852,8 @@ HF-DB-003 may be approved when:a
 
 | Role | Name | Decision | Date |
 |---|---|---|---|
-| Product Owner | Pending | Pending | Pending |
+| Product Owner | Austin Baloyi | Approved | 12 November 2026 |
 | Technical Lead | Pending | Pending | Pending |
 | Security / Privacy Reviewer | Pending | Pending | Pending |
 
-**Document status:** Initial Draft — Pending Review and Approval.
+**Document status:** Approved by Product Owner — Technical Lead and Security / Privacy Review Pending.
