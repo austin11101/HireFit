@@ -1,0 +1,67 @@
+﻿# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# PHP / Laravel
+/vendor/
+/.phpunit.cache/
+/.phpunit.result.cache
+.phpunit-watcher.yml
+.phpunit-watcher.yml~
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+/storage/*.key
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/testing/*
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.npm/
+.pnpm-store/
+
+# Frontend build output
+dist/
+build/
+coverage/
+.vite/
+
+# Test and tooling caches
+.php-cs-fixer.cache
+.phpstan.cache
+.phpunit.cache
+/.pest
+/.phpunit.cache/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# Local databases and generated files
+*.sqlite
+*.sqlite3
+*.db
