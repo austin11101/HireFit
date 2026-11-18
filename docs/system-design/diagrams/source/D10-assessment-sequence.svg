@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-label="D10 — Assessment and Challenge Sequence">
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#536477"/></marker></defs>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#203348} .title{font-size:32px;font-weight:700} .subtitle{font-size:17px;fill:#526477} .group{font-size:18px;font-weight:700} .node{font-size:17px;font-weight:650;text-anchor:middle} .sub{font-size:13px;fill:#536477;text-anchor:middle} .edge{font-size:13px;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round} .note{font-size:16px} .small{font-size:13px} .legend{font-size:14px;font-weight:600}</style>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="54" y="56" class="title">D10 — Assessment and Challenge Sequence</text><text x="56" y="87" class="subtitle">Separate candidate/recruiter authorization, safe projections and auditable assessment correction</text>
+<line x1="130.0" y1="217" x2="130.0" y2="880" stroke="#8291A0" stroke-width="2" stroke-dasharray="8 7"/>
+<line x1="322.5" y1="217" x2="322.5" y2="880" stroke="#8291A0" stroke-width="2" stroke-dasharray="8 7"/>
+<line x1="515.0" y1="217" x2="515.0" y2="880" stroke="#8291A0" stroke-width="2" stroke-dasharray="8 7"/>
+<line x1="707.5" y1="217" x2="707.5" y2="880" stroke="#8291A0" stroke-width="2" stroke-dasharray="8 7"/>
+<line x1="900.0" y1="217" x2="900.0" y2="880" stroke="#8291A0" stroke-width="2" stroke-dasharray="8 7"/>
+<line x1="1092.5" y1="217" x2="1092.5" y2="880" stroke="#8291A0" stroke-width="2" stroke-dasharray="8 7"/>
+<line x1="1285.0" y1="217" x2="1285.0" y2="880" stroke="#8291A0" stroke-width="2" stroke-dasharray="8 7"/>
+<line x1="1477.5" y1="217" x2="1477.5" y2="880" stroke="#8291A0" stroke-width="2" stroke-dasharray="8 7"/>
+<line x1="1670.0" y1="217" x2="1670.0" y2="880" stroke="#8291A0" stroke-width="2" stroke-dasharray="8 7"/>
+<line x1="130.0" y1="270.0" x2="322.5" y2="270.0" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="322.5" y1="307.5" x2="515.0" y2="307.5" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="515.0" y1="345.0" x2="707.5" y2="345.0" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="707.5" y1="382.5" x2="900.0" y2="382.5" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="900.0" y1="420.0" x2="1092.5" y2="420.0" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="1092.5" y1="457.5" x2="322.5" y2="457.5" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)" stroke-dasharray="8 6"/>
+<line x1="322.5" y1="495.0" x2="1285.0" y2="495.0" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="1285.0" y1="532.5" x2="1092.5" y2="532.5" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="1092.5" y1="570.0" x2="1285.0" y2="570.0" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)" stroke-dasharray="8 6"/>
+<line x1="322.5" y1="607.5" x2="1477.5" y2="607.5" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="1477.5" y1="645.0" x2="1092.5" y2="645.0" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="1092.5" y1="682.5" x2="1477.5" y2="682.5" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)" stroke-dasharray="8 6"/>
+<line x1="1285.0" y1="720.0" x2="322.5" y2="720.0" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="322.5" y1="757.5" x2="1670.0" y2="757.5" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="1670.0" y1="795.0" x2="1092.5" y2="795.0" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="1092.5" y1="832.5" x2="1092.5" y2="832.5" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="322.5" y1="870.0" x2="1285.0" y2="870.0" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="54.925" y="145" width="150.15" height="72" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<text x="130.0" y="178.0" class="node">Assessment</text>
+<text x="130.0" y="201.0" class="node">initiator</text>
+<rect x="247.425" y="145" width="150.15" height="72" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="322.5" y="178.0" class="node">Assessment</text>
+<text x="322.5" y="201.0" class="node">API</text>
+<rect x="439.925" y="145" width="150.15" height="72" rx="14" fill="#F1ECFA" stroke="#7253A3" stroke-width="2.5"/>
+<text x="515.0" y="178.0" class="node">Context</text>
+<text x="515.0" y="201.0" class="node">gate</text>
+<rect x="632.425" y="145" width="150.15" height="72" rx="14" fill="#F1ECFA" stroke="#7253A3" stroke-width="2.5"/>
+<text x="707.5" y="178.0" class="node">Requirement</text>
+<text x="707.5" y="201.0" class="node">service</text>
+<rect x="824.925" y="145" width="150.15" height="72" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="900.0" y="178.0" class="node">Evidence</text>
+<text x="900.0" y="201.0" class="node">matcher</text>
+<rect x="1017.425" y="145" width="150.15" height="72" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="1092.5" y="178.0" class="node">Result</text>
+<text x="1092.5" y="201.0" class="node">store</text>
+<rect x="1209.925" y="145" width="150.15" height="72" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<text x="1285.0" y="178.0" class="node">Candidate</text>
+<text x="1285.0" y="201.0" class="node">gate</text>
+<rect x="1402.425" y="145" width="150.15" height="72" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="1477.5" y="178.0" class="node">Recruiter</text>
+<text x="1477.5" y="201.0" class="node">gate</text>
+<rect x="1594.925" y="145" width="150.15" height="72" rx="14" fill="#F1ECFA" stroke="#7253A3" stroke-width="2.5"/>
+<text x="1670.0" y="178.0" class="node">Review</text>
+<text x="1670.0" y="201.0" class="node">authority</text>
+<text x="226.25" y="261.0" class="edge" fill="#34485B" text-anchor="middle"><tspan x="226.25" dy="0">self or app request</tspan></text>
+<text x="418.75" y="298.5" class="edge" fill="#34485B" text-anchor="middle"><tspan x="418.75" dy="0">authorize + pin inputs</tspan></text>
+<text x="611.25" y="336.0" class="edge" fill="#34485B" text-anchor="middle"><tspan x="611.25" dy="0">versioned requirements</tspan></text>
+<text x="803.75" y="373.5" class="edge" fill="#34485B" text-anchor="middle"><tspan x="803.75" dy="0">criteria + config version</tspan></text>
+<text x="996.25" y="411.0" class="edge" fill="#34485B" text-anchor="middle"><tspan x="996.25" dy="0">evidence + score</tspan></text>
+<text x="707.5" y="448.5" class="edge" fill="#34485B" text-anchor="middle"><tspan x="707.5" dy="0">persist immutable result version</tspan></text>
+<text x="803.75" y="486.0" class="edge" fill="#34485B" text-anchor="middle"><tspan x="803.75" dy="0">candidate projection request</tspan></text>
+<text x="1188.75" y="523.5" class="edge" fill="#34485B" text-anchor="middle"><tspan x="1188.75" dy="0">owner + eligibility</tspan></text>
+<text x="1188.75" y="561.0" class="edge" fill="#34485B" text-anchor="middle"><tspan x="1188.75" dy="0">approved fields only</tspan></text>
+<text x="900.0" y="598.5" class="edge" fill="#34485B" text-anchor="middle"><tspan x="900.0" dy="0">recruiter projection request</tspan></text>
+<text x="1285.0" y="636.0" class="edge" fill="#34485B" text-anchor="middle"><tspan x="1285.0" dy="0">org + app; rejection blocks ordinary view/download</tspan></text>
+<text x="1285.0" y="673.5" class="edge" fill="#34485B" text-anchor="middle"><tspan x="1285.0" dy="0">authorized recruiter fields while permitted</tspan></text>
+<text x="803.75" y="711.0" class="edge" fill="#34485B" text-anchor="middle"><tspan x="803.75" dy="0">challenge own eligible version</tspan></text>
+<text x="996.25" y="748.5" class="edge" fill="#34485B" text-anchor="middle"><tspan x="996.25" dy="0">separately authorized restricted review</tspan></text>
+<text x="1381.25" y="786.0" class="edge" fill="#34485B" text-anchor="middle"><tspan x="1381.25" dy="0">uphold or request/correct new run</tspan></text>
+<text x="1092.5" y="823.5" class="edge" fill="#34485B" text-anchor="middle"><tspan x="1092.5" dy="0">link new version; preserve prior</tspan></text>
+<text x="803.75" y="861.0" class="edge" fill="#34485B" text-anchor="middle"><tspan x="803.75" dy="0">safe notice; status unchanged</tspan></text>
+<text x="85" y="920" class="note" fill="#34485B" text-anchor="start"><tspan x="85" dy="0">Candidate: own eligible result; self-assessment requires owned/authorized JD; fields are allowlisted.</tspan></text>
+<text x="85" y="948" class="note" fill="#34485B" text-anchor="start"><tspan x="85" dy="0">Final rejection ends ordinary recruiter assessment/evidence access. Audit/legal access needs separate authorization (PO-PACK-01).</tspan></text>
+<text x="85" y="976" class="note" fill="#34485B" text-anchor="start"><tspan x="85" dy="0">CV optional at submission; assessment waits for validated CV. Each assessment pins its version; challenges link new versions.</tspan></text>
+<rect x="56" y="1002" width="15" height="13" rx="3" fill="#285A9F"/><text x="78" y="1014" class="small">Core/data</text>
+<rect x="205" y="1002" width="15" height="13" rx="3" fill="#24786B"/><text x="227" y="1014" class="small">Candidate/org</text>
+<rect x="395" y="1002" width="15" height="13" rx="3" fill="#7253A3"/><text x="417" y="1014" class="small">Identity/assessment</text>
+<rect x="650" y="1002" width="15" height="13" rx="3" fill="#B8671D"/><text x="672" y="1014" class="small">Recruitment/files</text>
+<rect x="880" y="1002" width="15" height="13" rx="3" fill="#AE3945"/><text x="902" y="1014" class="small">Unresolved / approval gate</text>
+<rect x="1190" y="1002" width="15" height="13" rx="3" fill="#627180"/><text x="1212" y="1014" class="small">Operations/history</text>
+<line x1="54" y1="1035" x2="1746" y2="1035" stroke="#D6DEE7"/><text x="56" y="1068" class="small" fill="#627180">PROPOSED DESIGN • review gates remain open</text>
+<text x="1740" y="1068" class="small" text-anchor="end" fill="#627180">HireFit • Proposed • source/render pair</text></svg>

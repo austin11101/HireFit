@@ -1,3 +1,5 @@
+> **Status — Explanatory architecture reference; not an approved module design or implementation record.** Use the Phase 8B backend component proposal for current review.
+
 Backend module responsibilities
 Module	Main responsibility
 Identity and Profiles	User accounts, candidate profiles and account capabilities

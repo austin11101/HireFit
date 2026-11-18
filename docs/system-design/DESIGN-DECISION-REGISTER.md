@@ -1,0 +1,26 @@
+# Phase 8B Design Decision Register
+
+**Status:** Proposed options and recommendations only. No row below constitutes approval.
+
+| ID | Question / requirement | Alternatives | Recommendation | Impact / dependency | Approval requirement / status |
+|---|---|---|---|---|---|
+| SD-01 | Candidate/recruiter frontend topology | Separate apps; one deployable app with distinct route shells | One frontend application/container with separate candidate and recruiter route/layout groups sharing UI/auth/API | Preserves distinct UX and access boundaries without implying independently deployed frontends; server authorization remains mandatory | TL/product review; proposed |
+| SD-02 | Backend deployment topology | Modular monolith; multiple microservices | Modular monolith plus separate worker process | Simpler transactions/ops; preserve module seams | TL review; proposed |
+| SD-03 | Module dependency strategy | Direct shared DB writes; application ports/events | Explicit module-owned invariants and command/query interfaces; avoid circular calls | Supports later extraction; requires ownership discipline | TL review; proposed |
+| SD-04 | Project evidence association | Evidence FK to project; association entity | Compare based on existing evidence entity and composite candidate/CV-version integrity | Must handle N evidence/project; possible table 47 conditional; inventory unchanged | TL + separate inventory authority; unresolved |
+| SD-05 | Private draft persistence | Dedicated draft entity; suitable existing candidate-owned store | Candidate-owned pre-submission draft linked conceptually to target vacancy/JD; select physical persistence only after query/autosave/concurrency/expiry analysis; do not add `DRAFT` app status | Candidate may edit/delete; private; inactivity expiry configurable; no assessment/recruiter access or active uniqueness consumption | TL + S/P; unresolved |
+| SD-06 | Idempotency/replay | Existing durable request store; new idempotency record; bounded key store | Durable scoped key and reauthorization before replay, structure unselected | Prevent duplicate submission; retention/privacy and concurrency | TL + S/P; unresolved |
+| SD-07 | Shared-JD authorization | Existing ownership/grant; conditional explicit grant | Inspect existing authorization model, add no implicit access | Required for candidate self-assessment; independent from CV sharing | TL + S/P; unresolved |
+| SD-08 | Assessment/challenge lineage and audience projections | Link challenge to result versions; separate challenge aggregate | Preserve immutable versions; independently authorize candidate own-eligible-result and recruiter org/application access; keep separate field projections | Candidate receives approved summary only; reviewer-confidential/security material excluded; challenge does not change application status | TL + S/P; unresolved mechanism/allowlist |
+| SD-09 | Offer persistence | Application fields/history; offer aggregate/event | Select after lifecycle/history/race requirements analysis | Deadline/extension/expiry and notifications; no duration selected | TL; S/P for notices/retention; unresolved |
+| SD-10 | Assessment processing | In-process deterministic service; separate service/provider | Start in-process behind domain interface; measure before extraction | Maintainability/reproducibility; no model vendor implied | TL; proposed |
+| SD-11 | CV/JD parsing | Internal parser; reviewed external provider adapter | Provider-neutral adapter; use external provider only after data-flow review | Sensitive information disclosure, cost, accuracy | TL + S/P; unresolved |
+| SD-12 | File storage/access | Private object store + DB metadata; database blobs | Private object store + relational metadata proposal | Download auth, scan, retention, residency and deletion | TL + S/P; provider unresolved |
+| SD-13 | Tenant enforcement | Application policy; RLS; combined | Backend policy mandatory; evaluate RLS as defense in depth | Threat model/runtime role/pooling must be validated | TL + S/P; unresolved |
+| SD-14 | Queue/outbox/retries | Managed queue; DB-backed queue; outbox + queue | Keep the managed durable queue outside the application network, with secure authenticated API/runtime producer and separate worker consumer; resolve outbox/retry structure after transaction analysis | Submission side effects, offer expiry, audit and retry; provider and connection mechanism unselected | TL + Security/Privacy; proposed topology, mechanism unresolved |
+| SD-15 | Deployment | Single VM; managed runtime/services; Kubernetes/microservices | Managed MVP runtime, managed PostgreSQL/queue/object store; avoid K8s absent need | Cost, recovery, SLO and team capability | Product/operations + TL + S/P; proposal |
+| SD-16 | Scoring output schema | normalized category rows; versioned JSON; hybrid | Keep immutable version/context and queryable category outputs; decide with API/query workload | Reproducibility, explanation and migration | TL; unresolved |
+
+### Approval record
+
+When decided, add selected alternative, rationale, impact, reviewer/authority, date, conditions, affected diagram/document versions and whether schema/implementation authorization exists. Product Owner business approvals remain those already in Phase 4–7B records. Technical Lead and Security/Privacy are independent gates.

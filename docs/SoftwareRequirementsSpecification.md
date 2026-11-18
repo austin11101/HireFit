@@ -6,8 +6,9 @@
 | Project | HireFit |
 | Document | Software Requirements Specification |
 | Document ID | HF-SRS-001 |
-| Version | 2.0 |
-| Status | Initial Two-Sided MVP Draft |
+| Version | 2.1 |
+| Status | Product Owner Approved Requirements Baseline — controlled PO-PACK-02 reconciliation |
+| Product Owner Approval Date | 18 November 2026 |
 | Product Type | Commercial SaaS Web Application |
 | Primary Users | Job Seekers and Recruiters |
 | Supporting Entities | Organisations and Platform Administrators |
@@ -135,9 +136,9 @@ The MVP must include the following capabilities.
 11. AI-generated assessment explanations.
 12. Identification of skills and experience gaps.
 13. CV improvement recommendations.
-14. Job applications.
+14. Private persistent application drafts and job applications.
 15. Application-status tracking.
-16. Assessment history.
+16. Assessment history, candidate-facing application-assessment summaries and auditable assessment challenges.
 17. Downloadable assessment reports.
 18. Candidate visibility and privacy preferences.
 
@@ -145,7 +146,7 @@ The MVP must include the following capabilities.
 
 1. Recruiter profile creation and management.
 2. Organisation creation and management.
-3. Organisation verification workflow.
+3. Organisation verification workflow (Deferred from MVP).
 4. Recruiter membership within an organisation.
 5. Vacancy creation and management.
 6. Job description processing and requirement extraction.
@@ -175,6 +176,9 @@ The MVP must include the following capabilities.
 
 The following capabilities are reserved for future releases unless separately approved:
 
+- Organisation verification workflow (Deferred from MVP under DB2-OD-027).
+- Recruiter notes (Deferred from MVP under DB2-OD-025).
+- General-purpose candidate sharing outside application workflows (Deferred from MVP under DB2-OD-011).
 - Advanced recruitment agency management.
 - Complex enterprise applicant tracking system integrations.
 - Video interviewing.
@@ -235,7 +239,8 @@ An authenticated individual who can:
 - Track application progress.
 - Manage candidate visibility preferences.
 - Receive recommendations and notifications.
-- Access previous reports.
+- Access previous reports according to applicable role, application-status, retention and account-access policies.
+- Access the approved summary of their own application assessment and challenge assessment findings, subject to applicable access and retention policies.
 - Manage personal data and account settings.
 
 ## 3.3 Registered Recruiter
@@ -265,7 +270,7 @@ An organisation is a business or employer represented on HireFit.
 An organisation can:
 
 - Maintain company information.
-- Submit verification information.
+- Submit verification information (Deferred from MVP).
 - Own and manage vacancies.
 - Have authorised recruiter members.
 - Control recruiter access to its recruitment resources.
@@ -279,7 +284,7 @@ An authorised platform operator who can:
 
 - Manage platform configuration.
 - Manage user accounts where operationally necessary.
-- Review organisation verification submissions.
+- Review organisation verification submissions (Deferred from MVP).
 - Monitor application health.
 - Review system errors and audit events.
 - Manage AI provider configuration.
@@ -341,7 +346,7 @@ Administrative privileges must not automatically grant unrestricted access to pr
 | FR-020 | The system shall maintain CV processing status. | Must |
 | FR-073 | The system shall support CV version management. | Must |
 | FR-074 | The system shall associate extracted CV information with its source document and version. | Must |
-| FR-075 | The system shall support structured project experience extraction. | Must |
+| FR-075 | The system shall support structured project experience extraction, including multiple evidence records for a project, each associated with the candidate and relevant CV version. Project name and description may be absent; the system shall not fabricate missing information or treat its absence as proof of no experience. | Must |
 | FR-076 | The system shall allow job seekers to select a CV version when applying for a vacancy. | Must |
 
 ## 4.4 Job Description Management
@@ -374,9 +379,9 @@ This section covers job descriptions submitted by job seekers for independent as
 | FR-082 | The system shall allow an eligible recruiter to create an organisation profile. | Must |
 | FR-083 | The system shall allow recruiters to request membership in an existing organisation. | Must |
 | FR-084 | The system shall maintain organisation information separately from recruiter personal profiles. | Must |
-| FR-085 | The system shall support organisation verification submissions. | Must |
-| FR-086 | The system shall allow authorised platform administrators to review organisation verification submissions. | Must |
-| FR-087 | The system shall maintain organisation verification status. | Must |
+| FR-085 | The system shall support organisation verification submissions. | Deferred from MVP |
+| FR-086 | The system shall allow authorised platform administrators to review organisation verification submissions. | Deferred from MVP |
+| FR-087 | The system shall maintain organisation verification status. | Deferred from MVP |
 | FR-088 | The system shall allow authorised organisation members to manage permitted recruiter memberships. | Must |
 | FR-089 | The system shall prevent unauthorised recruiters from accessing organisation vacancies and candidate records. | Must |
 | FR-090 | The system shall maintain records of organisation membership and permission changes. | Must |
@@ -389,15 +394,15 @@ This section covers job descriptions submitted by job seekers for independent as
 | FR-092 | The system shall allow authorised recruiters to create vacancies for their organisation. | Must |
 | FR-093 | The system shall allow recruiters to edit vacancy information. | Must |
 | FR-094 | The system shall allow recruiters to save vacancies as drafts. | Must |
-| FR-095 | The system shall allow recruiters to publish vacancies. | Must |
+| FR-095 | The system shall allow authorised recruiters to publish vacancies that satisfy applicable publication eligibility requirements. | Must |
 | FR-096 | The system shall allow recruiters to close or archive vacancies. | Must |
 | FR-097 | The system shall support vacancy status management. | Must |
 | FR-098 | The system shall display published vacancies to eligible job seekers. | Must |
 | FR-099 | The system shall allow job seekers to search and filter published vacancies. | Must |
 | FR-100 | The system shall allow recruiters to define vacancy requirements and responsibilities. | Must |
-| FR-101 | The system shall associate each vacancy with its owning organisation and authorised recruiter. | Must |
+| FR-101 | The system shall associate each vacancy with its owning organisation. Access to create or manage the vacancy shall be governed by organisation membership and permissions; relevant actions shall identify the actor. This requirement does not require vacancy-level recruiter assignment. | Must |
 | FR-102 | The system shall retain vacancy versions for assessment traceability. | Must |
-| FR-103 | The system shall prevent unauthorised publication of vacancies where organisation verification is required. | Must |
+| FR-103 | The system shall prevent vacancy publication unless the recruiter is authorised and applicable publication eligibility requirements are satisfied. Organisation verification is deferred from MVP and is not a publication prerequisite unless the approved MVP scope changes. | Must |
 
 ## 4.7 Job Discovery and Applications
 
@@ -407,16 +412,16 @@ This section covers job descriptions submitted by job seekers for independent as
 | FR-105 | The system shall allow job seekers to search vacancies using relevant filters. | Must |
 | FR-106 | The system shall allow job seekers to view vacancy descriptions and requirements. | Must |
 | FR-107 | The system shall allow job seekers to evaluate their CV against a vacancy before applying. | Must |
-| FR-108 | The system shall allow job seekers to submit applications to eligible vacancies. | Must |
-| FR-109 | The system shall associate an application with the job seeker's selected CV version. | Must |
-| FR-110 | The system shall prevent duplicate active applications for the same candidate and vacancy unless explicitly permitted by the platform. | Must |
+| FR-108 | The system shall allow job seekers to save, resume, edit and delete their own private persistent application drafts. Draft inactivity expiry is configurable; no duration is approved. Drafts are pre-submission records, are not visible to recruiters, do not create assessment records, and do not consume the active-application allowance. | Must |
+| FR-109 | The system shall allow job seekers to submit applications to eligible vacancies with or without a CV. When a CV is supplied at submission or later through the application evidence workflow, the system shall associate the exact selected CV version with the application and preserve its provenance; an application without a supplied CV is identifiable as awaiting CV evidence and is not eligible for assessment. | Must |
+| FR-110 | The system shall permit at most one active submitted application per candidate profile and vacancy. A private draft is not an active application. | Must |
 | FR-111 | The system shall allow job seekers to view their application history. | Must |
 | FR-112 | The system shall allow job seekers to view application status updates. | Must |
 | FR-113 | The system shall notify job seekers when significant application status changes occur. | Must |
 | FR-114 | The system shall allow authorised recruiters to review applications submitted to their vacancies. | Must |
-| FR-115 | The system shall allow authorised recruiters to update application statuses. | Must |
+| FR-115 | The system shall allow authorised recruiters to update application statuses only through permitted lifecycle transitions. Organisation cancellation is restricted to the authorised organisation administrators or recruitment managers and conditions specified in Section 5.6. | Must |
 | FR-116 | The system shall maintain application status history. | Must |
-| FR-117 | The system shall allow job seekers to withdraw applications where permitted by the application lifecycle. | Should |
+| FR-117 | The system shall allow a candidate to withdraw an application in SUBMITTED, UNDER_REVIEW, SHORTLISTED or OFFERED before acceptance. Withdrawal requires candidate confirmation, is immediate and terminal, and records the initiating actor and time. | Must |
 
 ## 4.8 Candidate Discovery and Visibility
 
@@ -436,7 +441,7 @@ This section covers job descriptions submitted by job seekers for independent as
 
 | ID | Requirement | Priority |
 |---|---|---|
-| FR-032 | The system shall associate a selected CV with a selected job description. | Must |
+| FR-032 | The system shall associate a selected CV with a selected job description and shall allow candidate-initiated self-assessment only when the candidate owns or is explicitly authorised to use that job description. | Must |
 | FR-033 | The system shall evaluate CV information against extracted job requirements. | Must |
 | FR-034 | The system shall perform exact and semantic skills matching. | Must |
 | FR-035 | The system shall evaluate relevant professional experience. | Must |
@@ -450,7 +455,7 @@ This section covers job descriptions submitted by job seekers for independent as
 | FR-043 | The system shall provide an explanation for each assessment category. | Must |
 | FR-044 | The system shall retain the assessment methodology and scoring version used. | Must |
 | FR-127 | The system shall support job seeker-initiated CV-to-job assessments. | Must |
-| FR-128 | The system shall support recruiter-initiated candidate-to-vacancy assessments. | Must |
+| FR-128 | The system shall support recruiter-initiated candidate-to-vacancy assessment only after the application has an associated, validated CV version; all other assessment prerequisites must also be satisfied. | Must |
 | FR-129 | The system shall use a consistent core matching methodology for both assessment directions. | Must |
 | FR-130 | The system shall distinguish direct, related, transferable and weak project matches. | Must |
 | FR-131 | The system shall compare explicitly required project counts with directly evidenced matching projects. | Must |
@@ -461,7 +466,7 @@ This section covers job descriptions submitted by job seekers for independent as
 | FR-136 | The system shall distinguish assessment coverage from the overall compatibility score. | Must |
 | FR-137 | The system shall flag mandatory requirement gaps separately from the overall score. | Must |
 | FR-138 | The system shall support candidate comparisons for a specific vacancy using consistent assessment criteria. | Must |
-| FR-139 | The system shall retain the CV version, vacancy version, scoring configuration and matching engine version used for each assessment. | Must |
+| FR-139 | The system shall retain the exact CV version, vacancy version, scoring configuration and matching engine version used for each assessment as immutable assessment provenance; a later CV upload shall not silently replace or alter that assessment's CV version. | Must |
 
 ## 4.10 AI Assessment and Recommendations
 
@@ -489,14 +494,14 @@ This section covers job descriptions submitted by job seekers for independent as
 | FR-053 | The dashboard shall display CV information and recent activity. | Must |
 | FR-054 | The dashboard shall display recent assessment results. | Must |
 | FR-055 | The system shall maintain assessment history. | Must |
-| FR-056 | The system shall allow users to view previous assessment reports. | Must |
+| FR-056 | The system shall allow users to view previous assessment reports according to their role and permissions. A candidate may access the approved summary of an assessment belonging to their own application and may challenge disputed assessment findings through an auditable review process. | Must |
 | FR-057 | The system shall allow users to delete assessment records, subject to applicable retention and audit requirements. | Should |
 | FR-058 | The system shall provide downloadable assessment reports. | Should |
 | FR-146 | The system shall provide a job seeker dashboard showing profile status, CV activity, matches and applications. | Must |
 | FR-147 | The system shall provide a recruiter dashboard showing vacancies, applications, candidate activity and shortlists. | Must |
 | FR-148 | The system shall display vacancy-specific recruitment activity to authorised recruiters. | Must |
 | FR-149 | The system shall display organisation-specific recruitment information only to authorised organisation members. | Must |
-| FR-150 | The system shall provide assessment history appropriate to the user's role and permissions. | Must |
+| FR-150 | The system shall provide assessment history appropriate to the user's role and permissions, including only the approved candidate-facing summary for the candidate's own application assessment. | Must |
 
 ## 4.12 Shortlisting and Recruitment Management
 
@@ -504,10 +509,10 @@ This section covers job descriptions submitted by job seekers for independent as
 |---|---|---|
 | FR-151 | The system shall allow authorised recruiters to shortlist candidates for a vacancy. | Must |
 | FR-152 | The system shall allow authorised recruiters to remove candidates from a shortlist. | Must |
-| FR-153 | The system shall allow recruiters to record structured recruitment notes where permitted. | Should |
+| FR-153 | The system shall allow recruiters to record structured recruitment notes where permitted. | Deferred from MVP |
 | FR-154 | The system shall allow recruiters to review candidates within a vacancy-specific shortlist. | Must |
 | FR-155 | The system shall maintain a record of shortlist changes. | Must |
-| FR-156 | The system shall prevent unauthorised access to private recruitment notes. | Must |
+| FR-156 | The system shall prevent unauthorised access to private recruitment notes. | Deferred from MVP |
 | FR-157 | The system shall allow recruiters to filter and organise applications by status. | Must |
 
 ## 4.13 Notifications
@@ -525,7 +530,7 @@ This section covers job descriptions submitted by job seekers for independent as
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-163 | The system shall provide authorised administrators with platform management capabilities. | Must |
-| FR-164 | The system shall allow authorised administrators to review organisation verification submissions. | Must |
+| FR-164 | The system shall allow authorised administrators to review organisation verification submissions. | Deferred from MVP |
 | FR-165 | The system shall allow authorised administrators to suspend accounts or organisations where justified. | Must |
 | FR-166 | The system shall record significant administrative actions. | Must |
 | FR-167 | The system shall provide operational monitoring information to authorised administrators. | Must |
@@ -582,6 +587,8 @@ Not evidenced must not automatically be interpreted as proof that the candidate 
 
 Project experience must be assessed beyond total years of employment.
 
+Each project may have multiple evidence records. Each evidence record must remain associated with the candidate and relevant CV version. Project names and descriptions may be absent. Missing information must not be fabricated or treated as proof that the candidate lacks experience. Assessment eligibility for incomplete project information must be explicit and workflow-specific.
+
 The matching engine must consider:
 
 - Required project type.
@@ -612,31 +619,43 @@ Missing project information must be treated as an evidence gap rather than proof
 - Organisation members may access only resources permitted by their assigned permissions.
 - Candidate contact details must not be exposed without appropriate authorisation.
 - Changes to candidate visibility preferences must be recorded.
+- Candidate discovery is separate from application-based access and general-purpose sharing. Discovery opt-in does not by itself authorise access to private CV documents or sensitive contact information. General-purpose candidate sharing outside application workflows is deferred from MVP.
 - The system must respect applicable privacy and data protection requirements.
 
 ## 5.5 Organisation and Vacancy Ownership
 
 - Every vacancy must belong to one organisation.
-- Vacancies must have an identifiable authorised owner or managing recruiter.
+- Vacancy actions must be attributable to authorised organisation members; identifying an actor does not imply vacancy-level recruiter assignment.
 - Recruiters must have appropriate organisation membership and permissions before managing vacancies.
 - Organisation membership must be explicitly granted.
 - A recruiter must not access another organisation's confidential recruitment data.
-- Vacancy publication must follow applicable organisation verification rules.
+- Vacancy publication must satisfy applicable publication eligibility requirements. Organisation verification is deferred from MVP and is not a publication prerequisite unless the approved MVP scope changes.
 - Changes to vacancy requirements must create a new version where previous assessments depend on the original requirements.
 
 ## 5.6 Application Lifecycle
 
-The application lifecycle must support relevant states, including:
+The submitted-application lifecycle has the following permitted transitions:
 
-- Submitted.
-- Under review.
-- Shortlisted.
-- Interview or further consideration.
-- Rejected.
-- Withdrawn.
-- Closed.
+- `SUBMITTED` → `UNDER_REVIEW`.
+- `UNDER_REVIEW` → `SHORTLISTED` or `REJECTED`.
+- `SHORTLISTED` → `UNDER_REVIEW`, `OFFERED` or `REJECTED`. Returning to `UNDER_REVIEW` requires a recorded reason.
+- `OFFERED` → `ACCEPTED`, `DECLINED`, `REJECTED` or `OFFER_EXPIRED`.
 
-The application lifecycle must be configurable where appropriate.
+Candidate withdrawal is permitted from `SUBMITTED`, `UNDER_REVIEW`, `SHORTLISTED` and `OFFERED` before acceptance. It requires candidate confirmation and is immediate and terminal.
+
+Organisation cancellation is permitted only from `SUBMITTED`, `UNDER_REVIEW`, `SHORTLISTED` or `OFFERED`, by an authorised organisation administrator or recruitment manager for a legitimate exceptional administrative circumstance. A reason is required and the actor, time and previous status must be recorded. The candidate must be notified where appropriate. Cancellation is not a substitute for rejection. Cancellation is prohibited from `ACCEPTED`, `DECLINED`, `REJECTED`, `WITHDRAWN` and `OFFER_EXPIRED`.
+
+`WITHDRAWN`, `CANCELLED`, `ACCEPTED`, `DECLINED`, `REJECTED` and `OFFER_EXPIRED` are terminal. No ordinary transition out of a terminal state is permitted.
+
+At most one active submitted application is permitted per candidate profile and vacancy. `SUBMITTED`, `UNDER_REVIEW`, `SHORTLISTED` and `OFFERED` while awaiting the candidate's response are active. A private application draft is not a submitted status and does not consume this allowance.
+
+The recruiter issuing an offer must set an explicit candidate response deadline; the issue and expiry times must be recorded. The candidate may accept or decline before expiry. An authorised recruiter may extend the deadline before expiry and must record a reason. If the candidate has not responded by expiry, the application moves to terminal `OFFER_EXPIRED`, distinct from decline or rejection. No hardcoded or assumed default response duration is approved or specified.
+
+A rejected application remains terminal. Ordinary reapplication after rejection is permitted only under the approved vacancy reopening or organisation-authorised reconsideration conditions. Exceptional reconsideration may be authorised without reopening the vacancy, subject to normal vacancy and eligibility checks. Reconsideration creates a new linked application with a new ID; it does not reactivate or alter the rejected application. The original reference, reason, authorising person and time must be recorded.
+
+After withdrawal, a candidate may reapply only while the vacancy is accepting applications. Reapplication creates a new application ID, snapshot, status history and assessment history. The previous withdrawn application remains unchanged and is not reactivated. Reapplication does not restore recruiter access to the withdrawn application.
+
+Reopening a vacancy permits new applications when it is accepting applications but does not reactivate terminal applications. Vacancy closure alone does not revoke ordinary recruiter access to applications still under active review.
 
 Application status changes must be recorded and made available to authorised users.
 
@@ -650,6 +669,12 @@ Application status changes must be recorded and made available to authorised use
 - The system must not guarantee employment outcomes.
 - Historical assessments must remain reproducible using their recorded versions and configurations.
 - Assessment records must not be silently altered after completion.
+- A candidate-facing summary for the candidate's own application assessment may expose only approved fields: completion date, approved overall and category scores, evidence coverage, relevant evidence-based explanations, missing or uncertain evidence, assessment version and source context.
+- A candidate may challenge a disputed score, explanation or evidence in the assessment belonging to their own application. An authorised reviewer may uphold the assessment, correct factual information or request a new assessment. The challenge history must be preserved. Any changed assessment must use a new version, and previous assessment versions must be preserved. The candidate must receive an appropriate outcome notification. A challenge does not automatically change application status.
+- Candidate-facing assessment summaries and challenge outcomes must not expose confidential recruiter deliberations, confidential organisation information, other candidates' information, or confidential security, fraud-investigation or moderation information.
+- Withdrawal immediately revokes ordinary recruiter viewing, downloading, new assessment access and recruitment use. Rejection ends ordinary recruiter review access; any effect of rejection on assessment access requires an approved decision. Ordinary access and retention of records are separate: retained records remain subject to authorised roles, legitimate purposes, applicable retention rules and audit controls. Retained records must not be reused for another recruitment assessment.
+- Vacancy closure alone does not revoke ordinary access to applications still under active review.
+- Candidate access to assessment summaries after withdrawal remains subject to the applicable retention and account-access policies. The requirements must not guarantee continued access until those policies have been resolved and reviewed.
 
 ## 5.8 Fairness and Decision Support
 
@@ -780,9 +805,9 @@ Technology versions must be verified for compatibility before implementation.
 
 1. Job seekers will provide legitimate CV documents and professional information.
 2. Recruiters will provide legitimate organisation and vacancy information.
-3. Organisation verification may require manual review.
+3. Organisation verification is deferred from MVP. Any future verification workflow requires approved scope.
 4. Job seekers will control whether their profiles are discoverable by recruiters.
-5. Applications submitted to vacancies will be available to appropriately authorised recruiters.
+5. Applications submitted to vacancies will be available to appropriately authorised recruiters, subject to lifecycle-based access revocation and applicable retention requirements.
 6. External AI services may be used for semantic analysis and contextual explanations.
 7. AI API usage may introduce variable operational costs.
 8. Supported document formats will initially be PDF and DOCX.
@@ -806,22 +831,40 @@ Requirements must not be marked complete without supporting evidence.
 
 The traceability process must cover both job seeker and recruiter journeys.
 
+The following matrix records confirmed mappings for the requirements reconciled in this version. “Gap” means that no corresponding story or business-rule reference was identified in the current documents; it is not an approval to invent an identifier. This matrix is not complete traceability for every functional requirement.
+
+| SRS requirements | Verified user story references | Verified business-rule references | Governing decision / traceability status |
+|---|---|---|---|
+| FR-085–087, FR-164 (organisation verification) | US-039 | Gap: no verification-specific BR ID identified | DB2-OD-027; Deferred from MVP |
+| FR-095, FR-103 (vacancy publication) | US-043 | BR-072–074 | DB2-OD-027 removes only verification as a publication prerequisite; ordinary eligibility and authorisation remain |
+| FR-101 (vacancy ownership/access boundary) | US-038, US-040, US-045 | BR-071, BR-107, BR-110 | DB2-OD-017; organisation-level membership/permissions, no vacancy-level assignment |
+| FR-108–110 (drafts, submission and active uniqueness) | US-049; draft detail remains incomplete | BR-093–096, BR-104; Gap: no draft-specific BR ID identified | DB2-OD-002 / DB3-OD-007; Phase 6B draft approval; application CV optionality and assessment gate: PO-PACK-02 |
+| FR-111–117 (application history, status, withdrawal) | US-050, US-051, US-060; US-060 does not specify linked reconsideration | BR-097, BR-100–104 | DB2-OD-002 / DB3-OD-007; DB2-OD-009; linked-reconsideration story criteria remain a gap |
+| FR-115–116 (offer, cancellation and status history) | US-060 does not currently specify offer deadlines/extensions, expiry or cancellation criteria | BR-100–102; Gap: no offer-deadline-specific or cancellation-specific BR ID identified | DB2-OD-002 / DB3-OD-007; offer and cancellation approvals; story/business-rule detail remains a gap |
+| FR-032 (candidate JD self-assessment authorisation) | US-013 covers CV-to-job assessment but not JD ownership/authorisation; US-009, US-011 and US-012 also do not state this rule | Gap: no JD-authorisation BR ID identified | DB2-OD-020; story and business-rule traceability remains incomplete |
+| FR-118–126 (candidate discovery and visibility) | US-032, US-052 | BR-098–099 | DB2-OD-011; discovery is distinct from general-purpose outside-application sharing |
+| FR-055–056, FR-150 (assessment history/summary/challenge) | US-034, US-050, US-057 do not specify the approved challenge workflow; Gap: no matching challenge story identified | Gap: no assessment-challenge BR ID identified | DB2-OD-010; candidate summary/challenge rules approved, detailed story/rule trace remains incomplete |
+| FR-068–075, FR-130–135 (project evidence and assessment) | US-030 and US-033 do not specify multiple evidence records tied to candidate/CV version | BR §5.3 covers assessment principles but not project-evidence cardinality; no BR identifier is assigned in the document | DB2-OD-030 and DB2-OD-031; story/business-rule traceability gap |
+| FR-153, FR-156 (recruiter notes) | US-061 | BR-113 | DB2-OD-025; Deferred from MVP |
+
+No implementation-task or verification-test identifiers were found in the cited requirements/stories/business-rule documents. Those trace links remain to be established through the project’s existing delivery and test records. The remaining functional requirements also require a complete traceability review.
+
+This requirements reconciliation does not constitute Technical Lead validation or Security & Privacy review. Those are separate review gates; neither is implied by the Product Owner decisions or this traceability mapping.
+
 # 11. Outstanding Product Decisions
 
 The following decisions must be resolved before the relevant implementation work is finalised:
 
-1. Whether recruiters can access limited candidate profiles before a candidate applies, with explicit opt-in discoverability.
-2. Which candidate information is visible during discovery versus after an application.
-3. Whether recruiters may create organisations independently or must request verification before creating vacancies.
-4. Whether organisation verification is mandatory before any vacancy can be published.
-5. Whether organisations can invite additional recruiters during MVP.
+1. Which candidate information is visible during discovery; opt-in discovery is supported, but this list does not settle the exact information boundary.
+2. Whether and how candidate discoverability changes after an application is submitted or withdrawn.
+3. Whether recruiters may register independently or require an organisation invitation.
+4. Whether organisations can invite additional recruiters during MVP.
+5. Whether recruiters may create organisations independently and what organisation creation and ownership conditions apply. DB2-OD-027 defers organisation verification, and DB2-OD-017 addresses organisation-level membership; neither resolves this policy.
 6. Which organisation permissions are required for the initial release.
-7. Whether job applications must include a CV and whether additional supporting documents are supported.
-8. Whether application withdrawal is permitted after recruiter review begins.
-9. Which notification channels will be included in the first release.
-10. Whether candidate comparison and ranking will be available to all recruiters or subject to additional permissions.
-11. Whether candidate profiles may remain discoverable after an application is submitted or withdrawn.
-12. Whether monetisation will be introduced at initial launch or after market validation.
+7. Whether additional supporting documents beyond the CV are supported. PO-PACK-02 resolves that CV submission is optional at application submission and mandatory, supplied and validated, before recruiter application assessment.
+8. Which notification channels will be included in the first release.
+9. Whether candidate comparison and ranking will be available to all recruiters or subject to additional permissions.
+10. Whether monetisation will be introduced at initial launch or after market validation.
 
 Unresolved decisions must be documented and approved before they affect production behaviour.
 
@@ -829,8 +872,17 @@ Unresolved decisions must be documented and approved before they affect producti
 
 | Role | Name | Approval |
 |---|---|---|
-| Product Owner | To be assigned | Pending |
+| Product Owner | Not separately recorded | Approved — 18 November 2026 (v2.1 controlled PO-PACK-02 change; v2.0 approval dated 17 November 2026) |
 | Technical Lead | To be assigned | Pending |
-| QA Representative | To be assigned | Pending |
+| Security & Privacy Reviewer | To be assigned | Pending |
+| QA Representative | To be assigned | In Progress |
+
+## 12.1 Controlled revision history
+
+| Version | Date | Change | Authority/status |
+|---|---|---|---|
+| 2.1 | 18 November 2026 | Recorded PO-PACK-02: CV optional at application submission; an application without CV awaits CV evidence and is not assessment-eligible; recruiter assessment requires a supplied, validated CV version; assessment provenance is version-pinned. | Product Owner decision received 18 November 2026. Technical Lead validation, Security/Privacy review and QA acceptance remain pending. |
+
+HF-SRS-001 v2.1 supersedes v2.0 for the controlled PO-PACK-02 requirements change. It does not approve technical enforcement, schema/ERD, security controls, QA acceptance or implementation.
 
 **Document End**

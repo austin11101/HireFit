@@ -3,8 +3,9 @@
 | Document Information | Details |
 |---|---|
 | Document ID | HF-ARCH-001 |
-| Version | 2.0 |
-| Status | Revised Draft — Dual-Sided MVP |
+| Version | 2.3 |
+| Status | Requirements-Aligned Architecture Working Draft — Phase 7B TL Follow-up Approved; Later Amendment Review, Security/Privacy and QA Pending; Not Implementation Approved |
+| Authoritative Requirements | HF-SRS-001 v2.1 and HF-US-001 v2.2, Product Owner approved 18 November 2026 |
 | Product | HireFit — AI-Powered CV and Job Matching Platform |
 | Architecture Style | Modular Monolith with Asynchronous Processing |
 | Backend | Laravel 13 / PHP 8.5 |
@@ -13,7 +14,7 @@
 | Authentication | Laravel Sanctum |
 | Infrastructure | Docker Compose |
 | API | REST `/api/v1` |
-| Revision Date | 9 November 2026 |
+| Revision Date | 18 November 2026 |
 
 ---
 
@@ -584,7 +585,7 @@ The database will contain:
 - Index frequently queried fields.
 - Enforce ownership through backend policies and appropriate relational constraints.
 - Preserve assessment input versions.
-- Preserve submitted application references to the exact CV and vacancy versions.
+- Preserve submitted application references to the exact vacancy version and, when provided, the exact CV version. Under PO-PACK-02, CV is optional at submission but required, supplied and validated before recruiter assessment; exact assessment version provenance is retained. Technical enforcement remains subject to Technical Lead validation.
 - Never update completed assessment results in place.
 - Maintain organisation membership and resource relationships.
 - Prevent cross-organisation access through query scoping and authorisation.
@@ -1020,13 +1021,13 @@ Initial candidate journeys:
 Initial recruiter journeys:
 
 1. Register or sign in.
-2. Create an organisation or accept an invitation.
+2. Join an organisation through an approved creation, invitation or membership-request path. Independent creation and initial ownership remain open under PO-PACK-07; this journey does not assume that the creator becomes owner.
 3. Verify organisation membership and permissions.
 4. Create a vacancy.
 5. Review and publish the vacancy.
 6. View applications for an authorised vacancy.
 7. Open an application.
-8. Access the submitted CV through the authorised application relationship.
+8. When the application includes a CV, access it through the authorised application relationship.
 9. Run a recruiter applicant assessment.
 10. Review matching evidence and explanations.
 11. Update application status.
@@ -1328,13 +1329,13 @@ These capabilities must not be treated as mandatory MVP components.
 | ADR-012 | Dual-sided MVP for candidates and recruiters | Proposed |
 | ADR-013 | Shared matching engine for both assessment contexts | Proposed |
 | ADR-014 | Shared-schema, organisation-scoped multi-tenancy | Proposed |
-| ADR-015 | Organisation membership and permission-based access | Proposed |
+| ADR-015 | Organisation membership and permission-based access | Product Owner Approved for MVP (DB2-OD-017); technical/security validation pending |
 | ADR-016 | Candidate CVs private by default | Proposed |
 | ADR-017 | Application-scoped recruiter access to candidate documents | Proposed |
 | ADR-018 | Immutable application references to submitted CV and vacancy versions | Proposed |
 | ADR-019 | Meaningful human review of recruitment assessments | Proposed |
 
-These decisions remain proposed until the relevant product and technical approvals are completed.
+Other architecture decisions remain proposed until their relevant product and technical approvals are completed. ADR-015 records the approved MVP organization-membership model; its technical/security validation remains pending.
 
 # 22. Outstanding Technical Decisions
 
@@ -1353,14 +1354,14 @@ The following must be resolved before production implementation:
 11. Backup and disaster recovery requirements.
 12. Subscription and billing provider for future commercial launch.
 13. Final organisation role permissions and invitation rules.
-14. Exact application withdrawal and post-withdrawal access policy.
-15. Candidate sharing authorisation rules outside application workflows.
+14. Technical enforcement of approved withdrawal/rejection/cancellation access and retained-record rules; Security/Privacy review pending.
+15. General-purpose outside-application sharing is deferred from MVP; future grant rules require separate approval/review.
 16. Vacancy publication and public browsing rules.
-17. Candidate visibility of recruiter-generated assessments.
+17. Implement the approved candidate assessment summary/challenge; projection allowlist and access validation remain open.
 18. Final retention periods and deletion rules based on applicable legal and operational requirements.
 19. Whether candidate discovery or recruiter-initiated candidate search will be considered in a later phase.
 
-Outstanding decisions must be recorded and approved before the affected functionality is implemented. They must not be silently assumed by developers.
+Remaining technical and Security/Privacy decisions must be resolved before the affected functionality is implemented. Existing Product Owner approvals are authoritative and must not be reopened or silently changed by developers.
 
 # 23. Architecture Acceptance Criteria
 
@@ -1419,3 +1420,43 @@ Outstanding decisions must be recorded and approved before the affected function
 ---
 
 **End of Document — HF-ARCH-001**
+
+## 25. Phase 7B controlled reconciliation addendum
+
+**Revision:** v2.1, 16 November 2026. This addendum reconciles architecture requirements with approved Phase 5A/5C/6A/6B decisions and Phase 7A-R. It governs conflicts with earlier workflow/scope wording; it does not approve infrastructure changes, API implementation, database structures or Security/Privacy controls. Technical Lead validation and Security/Privacy review remain separate gates.
+
+### 25.1 Application lifecycle, submission and drafts
+
+The application lifecycle follows the approved state graph and actors in HF-DB-001/002 and HF-API-001: `SUBMITTED → UNDER_REVIEW`; `UNDER_REVIEW → SHORTLISTED` or `REJECTED`; `SHORTLISTED → UNDER_REVIEW` (reason recorded), `OFFERED` or `REJECTED`; and `OFFERED → ACCEPTED`, `DECLINED`, `REJECTED` or `OFFER_EXPIRED`. Candidate withdrawal and authorized organization cancellation are separate terminal actions from the four active states under approved conditions. `ACCEPTED` means candidate offer response; `HIRED` is not automatically an application status. No additional transitions are implied. Active applications are `SUBMITTED`, `UNDER_REVIEW`, `SHORTLISTED` and `OFFERED` awaiting response, with at most one active application per candidate profile/vacancy. Submission is transactional with vacancy accepting-state checks and preserves the selected CV/version when provided, vacancy/version and organisation context. CV is optional at submission; an application without CV evidence is identified as awaiting evidence and is not assessment-eligible. Recruiter application assessment requires a supplied and validated CV; each assessment pins its exact CV version (PO-PACK-02). Retries are idempotent and reauthorize before replay. Exact persistence/concurrency mechanism remains a Technical Lead design choice. Historical duplicates require profiling/remediation before uniqueness enforcement.
+
+Withdrawal is candidate-confirmed and terminal from the four active states, including OFFERED before acceptance. Reapplication after withdrawal creates a new independent application. Rejected rows remain terminal; exceptional reconsideration creates a new linked application with authorized person, reason and timestamp and normal vacancy/eligibility checks. Vacancy reopening does not reactivate historical applications. Organization cancellation is restricted to the approved four active source states and authorized organization actors, with reason/audit. `ACCEPTED` is offer response; `HIRED`, if used, is a downstream outcome and not interchangeable. `OFFER_EXPIRED` is distinct from decline/rejection. Pending offers have recorded deadlines and controlled pre-expiry extensions; duration remains configurable and unset.
+
+Persistent drafts are candidate-private, editable/deletable, inaccessible to recruiters, and separate from submitted applications. They create no assessments/access, do not consume active uniqueness or block submission. Submission validates eligibility and creates the immutable snapshot. Expiry is configurable, with no duration approved. Draft persistence and worker mechanisms remain unselected.
+
+### 25.2 Assessment and candidate transparency
+
+Candidate and recruiter assessment views are separate authorization/projection paths. Candidates may see only the controlled summary for their own application assessment, including approved score/category, evidence coverage/explanation, missing/uncertain evidence and source/version context. Confidential deliberations, other candidates' data and internal security/investigation signals are excluded. A version-bound candidate challenge is reviewed by an authorized human who may uphold, correct facts or request a new assessment. Preserve prior completed results, record outcome/explanation, notify the candidate and do not automatically change application status. Exact projection and challenge mechanisms require TL and Security/Privacy review.
+
+### 25.3 Application access lifecycle and organisation authorization
+
+One application access-lifecycle policy governs withdrawal, final rejection, cancellation and retained records. Withdrawal immediately revokes ordinary recruiter access. On final rejection, ordinary recruiter review and access to the application assessment/supporting evidence ends, including view/download through ordinary recruitment workflows (PO-PACK-01; HF-US-001 v2.1 US-050). Exceptional audit/legal access requires separate authorization and is not ordinary recruiter access. Candidate access to their own permitted summary follows the separate approved policy. Vacancy closure alone does not revoke access to active-review applications. Rejection does not set retention, deletion or legal-hold periods. Retained records cannot be reused for another recruitment assessment; exceptional access must be purpose-bound and audited. Re-evaluate new reads, issued links, caches/temporary storage and queued work. Retention and exceptional-access review remains with Security/Privacy; Technical Lead enforcement validation and QA evidence remain pending.
+
+MVP recruiter access uses active organization membership, permission and the application/vacancy's organization ownership; organization membership alone does not grant unrestricted access to candidate data. Vacancy-assignment relationships are deferred. General-purpose outside-application sharing is deferred and recruiter notes are excluded from MVP. Application-scoped access remains separate from candidate sharing grants. Candidate self-assessment supports owned or explicitly authorized shared JDs; the existing JD authorization mechanism must be inspected before any additional relation is proposed. CV-sharing grants do not imply JD authorization.
+
+### 25.4 Project evidence and governance boundary
+
+Project name and description are nullable; workflow-specific validation and explicit completeness/evidence rules govern assessment eligibility. Missing data is not fabricated or interpreted as proof of absent experience. A project may relate to multiple evidence records while preserving candidate/CV-version provenance. The physical representation is unresolved and the 46-table inventory remains unchanged; a 47th association table or shared-JD relation is conditional on technical design and separate inventory approval.
+
+Product Owner decisions supersede stale PO “open” references. Technical Lead review, Security/Privacy review, specification reconciliation, ERD approval and implementation authorization remain distinct. No application, database, infrastructure or RLS implementation is authorized by this architecture revision.
+
+**End of inherited HF-ARCH-001 v2.0 source body; controlled addenda follow.**
+
+## 26. Approved requirements alignment — v2.3
+
+The governing requirements are HF-SRS-001 v2.1 and HF-US-001 v2.2. CV submission is optional; recruiter assessment requires a supplied and validated CV, and exact assessment version provenance is retained (PO-PACK-02). SRS FR-082 and US-035 conflict about independent organisation creation and the creator's initial role; any owner/admin onboarding flow remains a proposal pending PO-PACK-07. Candidate comparison is a Must in FR-138 while US-056 has pending priority/unapproved criteria (PO-PACK-03); ranking and access permissions are not approved. PO-PACK-01 resolves that ordinary recruiter access to assessment/evidence view/download ends after final rejection; enforcement and exceptional audit/legal access remain subject to TL/Security/Privacy/QA review.
+
+Current technical references are HF-DB-001 v2.4, HF-DB-002 v1.5, HF-DB-003 v1.4, HF-DB-004 v1.3 and HF-API-001 v2.3. System-design documents and rendered D00–D12 visuals remain proposals. This architecture does not approve the ERD, physical schema, RLS deployment, infrastructure selection or implementation. Technical Lead follow-up, independent Security/Privacy review and QA remain pending.
+
+**Revision:** v2.3, 17 November 2026. Updated baseline references and documented open requirement conflicts/conditional architecture choices. No diagrams, infrastructure, database or application implementation were changed.
+
+**End of Document — HF-ARCH-001 v2.3**

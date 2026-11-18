@@ -3,8 +3,9 @@
 | Document Information | Details |
 |---|---|
 | Document ID | HF-API-001 |
-| Version | 2.0 |
-| Status | Revised Draft — Dual-Sided MVP |
+| Version | 2.3 |
+| Status | Requirements-Aligned API Working Draft — Phase 7B TL Follow-up Approved; Later Amendment Review, Security/Privacy and QA Pending; Not Implementation Approved |
+| Authoritative Requirements | HF-SRS-001 v2.1 and HF-US-001 v2.2, Product Owner approved 18 November 2026 |
 | Product | HireFit — AI-Powered CV & Job Matching Platform |
 | Backend | Laravel 13 / PHP 8.5 |
 | Frontend | React 19 / TypeScript / Vite |
@@ -12,7 +13,7 @@
 | Authentication | Laravel Sanctum |
 | API Style | REST / JSON |
 | Base Path | `/api/v1` |
-| Previous Version | 1.0 — Initial Design Draft |
+| Previous Version | 2.0 — Revised Draft — Dual-Sided MVP |
 
 ---
 
@@ -539,28 +540,26 @@ Response: `201 Created`
   "data": {
     "id": "organisation-uuid",
     "name": "Example Company",
-    "status": "active",
-    "membership": {
-      "role": "owner",
-      "status": "active"
-    }
+    "status": "active"
   }
 }
 ```
 
-The authenticated user becomes the initial organisation owner.
+> **Unresolved requirement dependency — PO-PACK-07:** Although SRS FR-082 permits an eligible recruiter to create an organisation profile, approved User Story US-035 conflicts internally: its acceptance criteria permit creation and require initial owner/administrator permissions, while its MVP-status text leaves independent creation and initial permissions unresolved and says not to assume creator ownership. This endpoint is a proposed draft only, not an approved API contract. Do not implement or rely on this response shape until the Product Owner reconciles the approved sources.
 
-The backend must:
+The following endpoint behavior is illustrative draft content only; PO-PACK-07 remains unresolved:
 
 - Validate organisation details.
-- Create the organisation and initial membership transactionally.
-- Assign the initial owner role on the server.
+- Create an organisation and establish its initial membership transactionally, if independent creation is approved.
+- Assign an initial owner or administrator only according to the policy the Product Owner approves; this draft does not choose the creator's role.
 - Prevent client-supplied ownership or membership identifiers from overriding server-controlled values.
 - Record the organisation creation event.
 
 ### 7.3 Organisation Membership Roles
 
-Initial roles:
+> **Unresolved requirement dependency — PO-PACK-08:** The following role names and capabilities are proposed examples only. Approved requirements establish organisation-level membership and permissions but do not approve this role set or its detailed capabilities.
+
+Illustrative role set only; no role name or capability below is approved:
 
 | Role | Permissions |
 |---|---|
@@ -930,10 +929,10 @@ The backend must:
 
 1. Authenticate the candidate.
 2. Verify that the vacancy is published and accepting applications.
-3. Verify ownership of the selected CV and version.
+3. If a CV is provided, verify ownership of the selected CV and version.
 4. Confirm that the candidate can apply to the vacancy.
 5. Bind the application to the exact vacancy version.
-6. Bind the application to the exact submitted CV version.
+6. CV is optional at application submission. If no CV is supplied, accept an otherwise eligible application and identify it as awaiting CV evidence; do not allow recruiter assessment initiation until a CV is supplied and validated (PO-PACK-02). A later supplied CV may be associated through an explicit, authorized and auditable evidence action. Preserve the exact version used by each assessment; later uploads must not silently overwrite it.
 7. Create the application transactionally.
 8. Create the corresponding scoped candidate-access authorisation record.
 9. Record the submission event.
@@ -941,18 +940,24 @@ The backend must:
 
 The client must not be able to submit an application on behalf of another candidate or assign an arbitrary organisation.
 
-The application must preserve the submitted CV and vacancy versions even if the candidate later updates their CV or the organisation edits the vacancy.
+The application must preserve its vacancy version and any CV version associated with it. A later CV upload does not silently change the application association or an existing assessment's pinned version; any explicit association or replacement flow requires authorization, audit and Technical Lead validation.
 
 ### 11.4 Application Statuses
 
-Initial statuses:
+Approved conceptual application statuses:
 
 - `submitted`
 - `under_review`
 - `shortlisted`
+- `offered`
+- `accepted`
+- `declined`
 - `rejected`
 - `withdrawn`
-- `hired`
+- `cancelled`
+- `offer_expired`
+
+`accepted` is the candidate's offer response. `hired`, if used, is a separate downstream employment outcome and is not an application status by default. Legacy `interview`, `closed` and `hired` require explicit mapping; no equivalence is inferred. The canonical graph and actors are in §30.1 and Phase 6A/6B. These conceptual values do not approve an API payload or database CHECK implementation.
 
 Status transitions must be validated by the backend.
 
@@ -1003,7 +1008,7 @@ The same scoring methodology must be applied regardless of who initiates the ass
 There are two primary assessment contexts:
 
 1. **Candidate self-assessment** — a candidate compares their CV against a saved job description or an eligible vacancy.
-2. **Recruiter application assessment** — an authorised recruiter assesses an applicant's submitted CV against the vacancy version associated with their application.
+2. **Recruiter application assessment** — an authorised recruiter may assess the authorized evidence against the vacancy version only after the application has an associated, supplied and validated CV version (PO-PACK-02), and all other assessment prerequisites are met. A no-CV application may be submitted and remains awaiting CV evidence; it cannot create an assessment.
 
 The API must distinguish these contexts while preserving consistent scoring and evidence structures.
 
@@ -1978,7 +1983,7 @@ The API specification will be considered implementation-ready when:
 - [ ] Application withdrawal and sharing revocation trigger the applicable access restrictions.
 - [ ] Assessment results cannot be used as automated final hiring decisions.
 
-## 28. Open Decisions
+## 28. Open Decisions and Pending Design Work
 
 The following decisions must be finalised before or during implementation:
 
@@ -1991,14 +1996,14 @@ The following decisions must be finalised before or during implementation:
 7. Whether assessment cancellation is supported after processing begins.
 8. Exact privacy export and deletion workflows.
 9. Whether API documentation will be generated from Laravel annotations or maintained through a separate OpenAPI source.
-10. The exact candidate-data access policy after application withdrawal.
-11. Whether explicit candidate sharing outside an application is required in the initial release.
+10. Implement and validate the approved candidate-data access lifecycle after withdrawal; Security/Privacy review remains pending.
+11. General-purpose outside-application sharing is deferred from MVP; future enablement requires a separate decision/review.
 12. Whether vacancy browsing is limited to registered users or includes publicly accessible vacancy pages.
-13. Whether candidates can reapply to a vacancy after withdrawing an earlier application.
-14. Whether recruiter assessment results are visible to candidates and, if so, which explanations and feedback are shared.
+13. Implement the approved new-ID reapplication and uniqueness behavior; physical enforcement and idempotency remain technical design.
+14. Implement the approved candidate assessment summary/challenge; exact projection allowlist and authorization remain TL/Security/Privacy review items.
 15. The final organisation membership invitation expiry and ownership-transfer rules.
 16. The retention periods for applications, CV versions, recruiter notes, assessments and audit events.
-17. The final application status transition rules and permitted reopening behaviour.
+17. Reconcile the approved application status graph and vacancy reopening rules across API/DB specifications; no additional transition is being decided here.
 18. The exact permissions assigned to each organisation role and whether custom permissions are required.
 19. The approved candidate-data access and document-download scope for each recruiter role.
 20. The precise response-disclosure policy for unauthorised resource access.
@@ -2015,4 +2020,46 @@ These decisions must be documented before the affected functionality is implemen
 | Frontend Developer | Confirm integration contract | Pending |
 | Privacy / Compliance Reviewer | Review candidate-data access and retention | Pending |
 
-**End of Document — HF-API-001**sssss
+**End of Document — HF-API-001 v2.0 (superseded working version)**
+
+## 30. Phase 7B controlled reconciliation addendum
+
+**Revision:** v2.1, 16 November 2026. This addendum governs conflicts with earlier endpoint/status/scope descriptions in this working draft. It defines API behavior requirements, not final request/response schemas or implementation. Technical Lead validation and independent Security/Privacy review remain required; no implementation is authorized.
+
+### 30.1 Application lifecycle contract
+
+Use the Product Owner-approved state graph: `SUBMITTED → UNDER_REVIEW`; `UNDER_REVIEW → SHORTLISTED` or `REJECTED`; `SHORTLISTED → UNDER_REVIEW` (reason recorded), `OFFERED` or `REJECTED`; `OFFERED → ACCEPTED`, `DECLINED`, `REJECTED` or distinct `OFFER_EXPIRED`; candidate withdrawal from `SUBMITTED`, `UNDER_REVIEW`, `SHORTLISTED` or `OFFERED` before acceptance; and authorized organization cancellation only from those same four states. `ACCEPTED`, `DECLINED`, `REJECTED`, `WITHDRAWN`, `CANCELLED` and `OFFER_EXPIRED` are terminal. No other transition is implied. The full actor/permission and audit matrix is governed by HF-DB-001/002 and Phase 6A/6B decisions.
+
+`ACCEPTED` is the candidate's offer response. `HIRED` is not an application status by default and, if used, is a distinct downstream recruitment/employment outcome. Legacy `INTERVIEW`, `CLOSED` and `HIRED` require explicit mapping; do not silently equate them to approved states. Vacancy reopening permits new applications under the approved rules and never reactivates historical applications. Vacancy closure alone does not revoke access to active-review applications.
+
+An application submission must bind the selected candidate profile, vacancy/version and owning organisation and, when supplied, its CV identity/version. CV is optional at submission. A no-CV application is identifiable as awaiting CV evidence and cannot be assessed. Recruiter assessment requires a supplied and validated CV version; assessment records pin the exact version and later uploads do not silently replace it. At most one active application exists per candidate profile/vacancy. Concurrent submission and vacancy close/reopen races must be handled transactionally. Retry is idempotent; before replaying a prior submission response, re-evaluate caller authorization. Do not disclose an application merely because a retry key matches. The idempotency persistence mechanism and exact replay period/response are unresolved technical design; no endpoint schema or store is selected here. Duplicate historical applications must be profiled/remediated before enforcement.
+
+Withdrawal is candidate-confirmed and terminal. Reapplication after withdrawal creates a new independent application ID/history while the vacancy accepts applications. Rejected applications remain terminal. Exceptional reconsideration creates a new linked application ID, with authorized decision, reason and audit; normal vacancy/eligibility checks apply and the original is not reactivated or granted renewed recruiter access. Offers record issue and response-deadline times; authorized pre-expiry extension requires reason; expiry is distinct from decline/rejection. No default duration is specified. A new offer is an explicit authorized decision.
+
+### 30.2 Persistent application drafts
+
+Drafts are candidate-private, editable/deletable by the candidate, inaccessible to recruiters and separate from submitted applications. They create no assessment or recruiter-access record, do not consume active uniqueness, and do not block a valid submission. Submission runs normal validation/eligibility and creates the immutable application snapshot. Expiry is configurable; no duration is approved. Conceptual draft operations must be documented in a later API contract; this addendum does not prescribe endpoint paths, payloads, persistence or a `DRAFT` application status.
+
+### 30.3 Assessment summary and challenges
+
+Candidate access is limited to a controlled, version-specific summary of the candidate's own application assessment: approved overall/category scores, evidence coverage, evidence explanations, missing/uncertain evidence and source context. Exclude confidential recruiter deliberations, other candidates' data and internal security/investigation signals. Candidate and recruiter projections are separate. A challenge references the application and assessment version. An authorized reviewer may uphold, correct facts or request a new assessment; record the outcome/explanation, preserve prior completed versions, notify the candidate and do not change application status automatically. Exact response fields, challenge operations and disclosure allowlist require Technical Lead and Security/Privacy review; no endpoint schema is approved here.
+
+### 30.4 Access, sharing and MVP scope
+
+One application access-lifecycle policy governs withdrawal, final rejection, cancellation and retained records. Withdrawal immediately revokes ordinary recruiter access. On final rejection, ordinary recruiter review and access to the application assessment/supporting evidence ends, including view/download through ordinary recruitment workflows (PO-PACK-01; HF-US-001 v2.1 US-050). Exceptional audit/legal access requires separate authorization and is not ordinary recruiter access. Candidate access to their own permitted summary follows the separate approved policy. Vacancy closure alone does not revoke access to active-review applications. Rejection does not set retention, deletion or legal-hold periods. Retained records may not be reused for another recruitment assessment and exceptional access must be purpose-bound and audited. Re-evaluate authorization for new reads, previously issued links, caches/temp data and queued work before execution/publication. Retention periods and exceptional access remain pending independent Security/Privacy review; Technical Lead enforcement validation and QA evidence are also pending.
+
+Recruiter notes are excluded from MVP (DB2-OD-025); associated note endpoints and user flows must not be represented as active MVP requirements. General-purpose outside-application sharing is deferred (DB2-OD-011); existing grant concepts may remain as future capability but endpoints must not imply MVP enablement. Application-scoped recruiter access is separate from sharing grants. Organization-level membership and permissions govern access; vacancy assignment is deferred (DB2-OD-017), and membership alone does not authorize unrestricted candidate data. Candidate self-assessment is permitted against owned or explicitly authorized shared JDs (DB2-OD-020); inspect current JD authorization first, and do not assume CV-sharing grants apply to JDs.
+
+### 30.5 Decision and review status
+
+Approved Product Owner decisions supersede stale PO “open decision” entries in §28. Technical questions remain open for state serialization, replay behavior, draft operations, offer-processing races, challenge resource/allowlist, JD authorization and access revocation. Technical Lead review is not Security/Privacy review. Security/Privacy remains pending for withdrawal/cancellation consequences, drafts, candidate assessment disclosure/challenges, access revocation, RLS/roles and retention. No API implementation or implementation authorization is granted.
+
+## 31. Approved requirements alignment — v2.3
+
+HF-API-001 v2.3 is reconciled to HF-SRS-001 v2.1 and HF-US-001 v2.2. PO-PACK-02 permits CV-free application submission but blocks recruiter assessment until a CV is supplied and validated; assessment provenance pins the exact version. PO-PACK-01 ends ordinary recruiter assessment/evidence access after final rejection. These are policy rules, not endpoint schemas or implementation approvals; validation behavior, authorization, and provenance enforcement require Technical Lead validation, Security/Privacy review and QA tests. The organisation-create endpoint, response membership and initial-role examples remain proposals only (PO-PACK-07); comparison/ranking permissions remain unresolved (PO-PACK-03).
+
+The API uses the approved lifecycle and access rules recorded in SRS §5.7 and the Product Owner decisions. Technical Lead validation is pending for the post-Phase-7B requirements amendments and specific request/response, concurrency, idempotency, draft, offer, challenge and authorization details. Security/Privacy and QA approvals remain pending. This update does not approve implementation.
+
+**Revision:** v2.3, 17 November 2026. Added explicit requirements conflict and conditional-contract status; clarified CV submission and organisation creation examples. No application code or API implementation was changed.
+
+**End of Document — HF-API-001 v2.3**

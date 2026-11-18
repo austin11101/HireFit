@@ -5,8 +5,8 @@
 |---|---|
 | Project | HireFit |
 | Document ID | HF-BR-001 |
-| Version | 2.0 |
-| Status | Revised Draft — Dual-Sided MVP |
+| Version | 2.1 |
+| Status | Reconciliation Working Draft — Derived from approved SRS/User Stories; Product Owner decisions pending |
 | Product | AI-Powered CV, Job and Candidate Matching Platform |
 | Primary Modules | Candidate Matching Engine, Vacancy Management, Applicant Assessment |
 | Primary Users | Job Seekers, Recruiters and Employers |
@@ -375,6 +375,13 @@ The system must compare responsibilities, technologies, projects and professiona
 **BR-024 — Transferable experience**
 
 Experience from another industry may be considered relevant when the underlying responsibilities or competencies are transferable.
+
+### Approved project-evidence constraints (DB2-OD-030/031; no new BR IDs)
+
+- A project may have multiple evidence records, with the relationship preserving the relevant candidate and CV-version context. The physical association remains a technical design decision; a 47th table is conditional and the 46-table inventory is unchanged.
+- Project names and descriptions may be absent. Incomplete extracted projects may be retained but are not automatically assessment-eligible.
+- Assessment eligibility must use explicit completeness and evidence rules. Missing names/descriptions must not be fabricated or treated as proof of absent experience.
+- Duplicate references to the same project must not inflate distinct-project counts.
 
 **BR-025 — Career gaps**
 
@@ -892,15 +899,15 @@ The system must confirm when an application has been successfully submitted and 
 
 **BR-096 — Application data snapshot**
 
-The system should preserve the candidate CV version and relevant profile information used when the application was submitted.
+CV submission is optional at application submission. If no CV is supplied, the application remains identifiable as awaiting CV evidence and cannot enter recruiter assessment. Once a CV is supplied and validated, the application may become assessment-eligible subject to all other prerequisites. Preserve the exact CV version used for each assessment as immutable provenance; a later upload must not silently replace it (PO-PACK-02).
 
 Subsequent changes to the candidate's private profile must not silently alter the original application snapshot.
 
 **BR-097 — Candidate application withdrawal**
 
-Where supported by the recruitment process and applicable legal obligations, candidates must be able to withdraw an application.
+Candidates may withdraw an application in `SUBMITTED`, `UNDER_REVIEW`, `SHORTLISTED` or `OFFERED` before acceptance, after confirmation. Withdrawal is immediate and terminal.
 
-Withdrawal must update application status and restrict further processing where appropriate, subject to legitimate retention requirements.
+Withdrawal records actor and time, notifies the organization, and immediately ends ordinary recruiter viewing, downloading, new assessment access and recruitment use. Retained data is not silently erased and is not reused for another recruitment assessment; restricted retention/access remains subject to approved purpose, authorization, retention and audit policies.
 
 **BR-098 — Candidate visibility controls**
 
@@ -916,40 +923,38 @@ Recruiters must not be able to browse or retrieve private candidate CVs without 
 
 **BR-100 — Application status**
 
-An application must have a controlled lifecycle.
+The application lifecycle and transitions are governed by the following approved workflow:
 
-Initial statuses should include:
+- `SUBMITTED` → `UNDER_REVIEW`.
+- `UNDER_REVIEW` → `SHORTLISTED` or `REJECTED`.
+- `SHORTLISTED` → `UNDER_REVIEW` (reason required), `OFFERED` or `REJECTED`.
+- `OFFERED` → `ACCEPTED`, `DECLINED`, `REJECTED` or `OFFER_EXPIRED`.
+- Candidate withdrawal from `SUBMITTED`, `UNDER_REVIEW`, `SHORTLISTED` or `OFFERED` before acceptance → terminal `WITHDRAWN`.
+- Authorized organization cancellation from those same four active states for an exceptional administrative circumstance, with reason, actor, timestamp and previous status → terminal `CANCELLED`.
 
-- Submitted.
-- Under Review.
-- Shortlisted.
-- Interview.
-- Offered.
-- Rejected.
-- Withdrawn.
-- Closed.
+`WITHDRAWN`, `CANCELLED`, `ACCEPTED`, `DECLINED`, `REJECTED` and `OFFER_EXPIRED` are terminal; there is no ordinary transition out of them. A rejected application remains terminal. Approved reconsideration creates a new linked application and does not change or reactivate the original. Vacancy reopening allows new applications but does not reactivate terminal applications.
 
-The MVP may implement a smaller set of these statuses, provided that the selected workflow is consistent and auditable.
+The recruiter issuing an offer sets a response deadline. An authorized extension is made before expiry and includes a reason. No fixed duration is approved. On final rejection, ordinary recruiter review and assessment/supporting-evidence view/download ends (PO-PACK-01; HF-US-001 v2.1 US-050). Exceptional audit/legal access requires separate authorization; no retention/deletion period is established. Withdrawal remains distinct with its separately approved revocation rules. Technical enforcement, exceptional access review and QA evidence remain pending.
 
 **BR-101 — Status ownership**
 
-Only authorised recruiters associated with the relevant vacancy or organisation may change an application status.
+Only authorised recruiters with appropriate organisation permissions may perform recruiter-controlled transitions. Cancellation is limited to an authorized organization administrator or recruitment manager and requires an exceptional circumstance and reason. Candidates may initiate only the approved withdrawal transition.
 
 Candidates may view relevant status updates but must not be able to modify recruiter-controlled application statuses.
 
 **BR-102 — Status history**
 
-Application status changes must be recorded with the date, responsible user and previous status.
+Application status changes must be recorded with the previous/new status, responsible actor and timestamp. Cancellation also records its reason. Offer issue, response deadline, extension and expiry must be auditable.
 
 **BR-103 — Candidate status visibility**
 
-The platform should communicate appropriate application status changes to candidates without exposing internal recruiter notes or confidential organisation information.
+The platform must communicate relevant application status changes and approved offer outcomes without exposing internal recruiter notes or confidential organization information. Notification channels and delivery guarantees remain subject to PO-PACK-16.
 
 **BR-104 — Application uniqueness**
 
-The system must enforce a defined duplicate-application policy for each candidate and vacancy.
+At most one active submitted application may exist per candidate profile and vacancy. Active states are `SUBMITTED`, `UNDER_REVIEW`, `SHORTLISTED` and `OFFERED` while awaiting a candidate response. A private pre-submission draft is not an active application and does not consume this allowance.
 
-The MVP should prevent accidental duplicate submissions while providing a controlled process for legitimate resubmissions where permitted.
+After withdrawal, a permitted reapplication while the vacancy accepts applications creates a new ID, snapshot, status history and assessment history; it does not reactivate the withdrawn record. Reconsideration after rejection also creates a new linked ID and leaves the rejected original terminal and unchanged. Physical uniqueness, concurrency and idempotency mechanisms remain technical decisions.
 
 ---
 
@@ -1004,9 +1009,7 @@ Access to a candidate's CV and supporting documents must be limited to authorise
 
 **BR-113 — Internal recruiter notes**
 
-Recruiters may maintain internal application notes where supported.
-
-Internal notes must not automatically become visible to candidates or unrelated organisation members.
+Recruiter notes are excluded from the MVP under DB2-OD-025 until scope, visibility and retention requirements are defined. This rule does not authorize an MVP notes feature. Any future proposal must define author, application/organization scope, permissions, audit and retention before approval.
 
 **BR-114 — Organisation-level reporting**
 
@@ -1044,7 +1047,9 @@ Recruiters must be able to see assessment coverage and limitations alongside com
 
 **BR-120 — Candidate comparison**
 
-Recruiters may compare applicants for a particular vacancy using consistent criteria, including:
+SRS FR-138 marks same-vacancy candidate comparison Must, while approved User Stories US-056 retains a pending priority and unapproved criteria. This approved-baseline conflict is recorded in PO-PACK-03 and is not resolved by this draft rule. If comparison is confirmed, it must use consistent criteria and authorized access; the role boundary remains open.
+
+Comparison criteria may include:
 
 - Overall compatibility.
 - Skills alignment.
@@ -1057,11 +1062,11 @@ Recruiters may compare applicants for a particular vacancy using consistent crit
 
 Comparisons must remain vacancy-specific.
 
-**BR-121 — Applicant ranking**
+**BR-121 — Applicant ranking (MVP status pending Product Owner decision)**
 
-The system may order applicants by compatibility score within a particular vacancy.
+Score-based ordering of applicants is not an approved MVP commitment. If the Product Owner approves it, ordering must be vacancy-specific and restricted to explicitly authorized roles.
 
-Ranking must be presented as decision-support information, not as an automatic hiring recommendation.
+Any approved ranking must be presented as decision-support information, not as an automatic hiring recommendation.
 
 **BR-122 — No cross-vacancy ranking assumption**
 
@@ -1196,23 +1201,23 @@ The MVP must support both job seekers and recruiters.
 - Project and experience analysis.
 - CV improvement recommendations.
 - Assessment history and reports.
-- Vacancy discovery within HireFit.
+- Vacancy discovery within HireFit; recruiter discoverability of candidate profiles remains subject to PO-PACK-09.
 - Application submission.
 - Candidate application status visibility.
-- Candidate-controlled information sharing.
+- Application-scoped information access; general-purpose outside-application sharing is deferred under DB2-OD-011.
 
 ### Recruiter and employer capabilities
 
-- Recruiter registration and authentication.
-- Organisation or employer workspace creation.
-- Organisation membership and role-based access.
+- Recruiter authentication; registration/invitation route remains subject to PO-PACK-06.
+- Organisation or employer workspaces; creation and initial-owner policy remains subject to PO-PACK-07.
+- Organisation membership and permissions; detailed role capabilities remain subject to PO-PACK-08.
 - Vacancy creation and management.
 - Job requirement extraction and confirmation.
 - Vacancy publication within HireFit.
 - Applicant application management.
-- Candidate CV and application review.
+- Candidate CV and application review under approved application access and visibility rules.
 - Vacancy-specific candidate assessments.
-- Applicant comparison and score-based ordering.
+- Candidate comparison for a vacancy using consistent criteria (required by SRS FR-138); score-based ordering remains pending Product Owner decision.
 - Mandatory requirement and evidence-gap visibility.
 - Human-controlled shortlisting and status management.
 - Basic recruiter dashboard and vacancy-level reporting.
@@ -1300,7 +1305,7 @@ The following decisions must be resolved before the affected functionality is fi
 | Individual employer accounts | Support only if explicitly approved as a separate account model | Open |
 | Recruiter subscription plans | Design for future subscription support; detailed billing excluded | Open |
 | Candidate application withdrawal | Support withdrawal with appropriate retention handling | Proposed |
-| Recruiter applicant ranking | Vacancy-specific ordering based on explainable scores | Proposed |
+| Candidate comparison and ranking | SRS FR-138 says comparison is Must; US-056 leaves its priority/criteria pending. Ranking and recruiter permissions also remain unresolved. | Open approved-baseline conflict and pending Product Owner decision (PO-PACK-03) |
 | Automatic rejection | Not permitted based solely on AI score | Fixed rule |
 | Scoring weights | Initial proposed weights retained pending validation | Requires validation |
 | Project experience weights | Provisional internal model within relevant experience | Requires validation |

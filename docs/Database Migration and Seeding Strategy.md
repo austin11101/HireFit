@@ -3,12 +3,13 @@
 | Document Information | Details |
 |---|---|
 | Document ID | HF-DB-004 |
-| Version | 1.0 |
-| Status | Draft — Pending Approval |
+| Version | 1.3 |
+| Status | Requirements-Aligned Migration Planning Draft — Phase 7B TL Follow-up Approved; Later Changes, Security/Privacy and QA Review Pending; Not Approved for Execution |
+| Authoritative Requirements | HF-SRS-001 v2.1 and HF-US-001 v2.2, Product Owner approved 18 November 2026 |
 | Product | HireFit — AI-Powered CV & Job Matching Platform |
 | Backend | Laravel 13 / PHP 8.5 |
 | Database | PostgreSQL 18 |
-| Related Documents | HF-DB-002, HF-DB-003, HF-ARCH-001, HF-SEC-001 |
+| Related Documents | HF-SRS-001 v2.1, HF-US-001 v2.2, HF-DB-001 v2.4, HF-DB-002 v1.5, HF-DB-003 v1.4, HF-API-001 v2.3, HF-ARCH-001 v2.3, HF-SEC-001 |
 | Jurisdiction | South Africa (initial market) |
 
 ---
@@ -148,23 +149,15 @@ Therefore:
 
 ## 5. Migration execution order
 
-Migrations must follow dependency order.
+The following is the existing draft dependency order derived from the HF-DB-002 v1.5 working draft's current 46-table inventory. It is not a final migration sequence and does not approve unresolved physical-schema decisions or authorize migration creation. Reconfirm the order after HF-DB-002 and this strategy receive required reviews. Constraints that reference later tables must be created only after all referenced keys exist.
 
 ### Batch 1 — Database foundations
 
-Create:
-
-- Required database extensions, if approved and needed.
-- Shared database conventions.
-- Any foundational PostgreSQL objects required by the schema.
-
-UUID generation must use a supported PostgreSQL mechanism or application-generated UUIDs. The chosen approach must be consistent throughout the application.
-
-No extension should be installed merely because it is available. Each extension requires a documented purpose and compatibility check.
+- Required schema conventions and PostgreSQL objects.
+- Extensions only where separately approved and required.
+- UUID generation strategy remains open (DB004-OD-001).
 
 ### Batch 2 — Identity and authentication
-
-Create:
 
 - `users`
 - `sessions`
@@ -173,74 +166,59 @@ Create:
 - `user_mfa_methods`
 - `user_recovery_codes`
 
-Add unique constraints and indexes for login identifiers, token lookup and user relationships.
+### Batch 3 — Reference data and candidate/organisation foundations
 
-Sensitive authentication values must be stored using appropriate hashing or encryption. Plaintext passwords, MFA secrets and recovery codes must never be stored.
-
-### Batch 3 — Candidate and organisation foundations
-
-Create:
-
+- `project_types`
+- `technologies`
+- `permissions`
 - `candidate_profiles`
 - `organisations`
-- `permissions`
 - `organisation_roles`
 - `role_permissions`
 - `organisation_memberships`
 - `organisation_invitations`
 
-The schema must support one user having both candidate functionality and recruiter functionality.
-
-Organisation membership must be independently represented and must be checked for active status during recruiter authorisation.
-
-### Batch 4 — CV and job-description data
-
-Create:
+### Batch 4 — CV identity, versions and structured experience
 
 - `cvs`
 - `cv_versions`
+- `cv_skills`
+- `cv_employment_history`
+- `cv_education_history`
+- `candidate_projects`
+- `candidate_project_technologies`
+
+### Batch 5 — CV extraction and evidence
+
 - `cv_extractions`
 - `cv_evidence`
+
+### Batch 6 — Saved job descriptions and requirements
+
 - `saved_job_descriptions`
 - `job_description_versions`
+- `job_description_requirements`
 
-Enforce ownership and version relationships.
-
-CV version records must preserve the historical document state used by applications and assessments.
-
-### Batch 5 — Vacancy management
-
-Create:
+### Batch 7 — Vacancies and requirements
 
 - `vacancies`
 - `vacancy_versions`
+- `vacancy_requirements`
 
-Vacancy versions must preserve the job-description and requirements state used when applications and assessments are created.
-
-### Batch 6 — Applications and sharing
-
-Create:
+### Batch 8 — Applications, history and sharing
 
 - `applications`
 - `application_status_history`
 - `candidate_sharing_grants`
 
-Applications must bind the exact submitted CV version and vacancy version.
+The application must bind the submitted candidate, organisation, vacancy/version and, when provided, the CV identity/version consistently. CV is optional at submission; a no-CV application is identifiable as awaiting CV evidence and cannot enter recruiter assessment until a CV is supplied and validated (PO-PACK-02). The assessment pins the exact CV version; later uploads cannot mutate existing assessment provenance. Sharing recipient and owner constraints must be created only after all referenced unique keys are available.
 
-The final schema must include the approved `submitted_cv_id` refinement from HF-DB-003.
+### Batch 9 — Scoring configuration
 
-Sharing grants must support:
+- `scoring_configurations`
+- `scoring_configuration_versions`
 
-- Candidate ownership.
-- Organisation or individual recipient, but not both.
-- Purpose and access scope.
-- Expiry.
-- Revocation.
-- Auditable creation and use.
-
-### Batch 7 — Assessment engine
-
-Create:
+### Batch 10 — Assessments and results
 
 - `assessments`
 - `assessment_requirements`
@@ -248,19 +226,9 @@ Create:
 - `project_evaluations`
 - `assessment_results`
 
-The final schema must include the approved assessment integrity refinements:
+Assessment source-context and evidence constraints depend on the application, JD/vacancy requirements, CV evidence and scoring versions above.
 
-- Organisation context for recruiter assessments.
-- Assessment ownership references for evidence.
-- CV-version provenance for evidence.
-- Requirement and evidence relationships.
-- Versioned assessment and scoring configuration references.
-
-Completed assessments must preserve their original inputs and results. Reassessment must create a new assessment rather than overwrite a completed historical result.
-
-### Batch 8 — Privacy and operational records
-
-Create:
+### Batch 11 — Privacy and platform operations
 
 - `privacy_requests`
 - `processing_activity_records`
@@ -269,37 +237,21 @@ Create:
 - `notifications`
 - `audit_logs`
 
-These tables must support traceability, privacy operations and operational monitoring.
+### Batch 12 — Cross-cutting integrity, indexes and security controls
 
-Audit records must not contain passwords, authentication tokens, full CV contents or unnecessary special personal information.
+- Remaining composite unique keys and composite foreign keys after dependency validation.
+- Foreign-key supporting indexes and other approved indexes.
+- Triggers/functions for approved immutability and lifecycle rules.
+- Database roles, grants and RLS policies only after their coverage, context, privilege and deployment decisions are approved.
 
-### Batch 9 — Indexes and integrity refinements
-
-Create or validate:
-
-- Composite unique constraints.
-- Composite foreign keys.
-- Partial indexes where justified.
-- Tenant-scoped indexes.
-- Application lookup indexes.
-- Assessment lookup indexes.
-- Privacy and audit lookup indexes.
-
-Indexes must be justified by expected query patterns and reviewed for write overhead.
-
-### Batch 10 — Security objects
-
-Implement approved database roles, grants and RLS policies through the controlled security deployment process.
-
-RLS must not be enabled indiscriminately before the application has the required tenant-context handling and verified access paths.
-
+The existing batches account for the 46 tables in HF-DB-002 v1.5: 6 identity, 6 candidate/experience, 6 organisation/permission, 4 CV, 2 project technology, 3 JD, 3 vacancy, 2 application, 1 sharing, 5 assessment, 2 scoring, 3 privacy and 3 operations tables. The 35 canonical / 11 addition classification remains unverified and is not used to determine migration order. This count does not imply that the conditional draft/idempotency/challenge/JD authorization physical designs have been selected.
 ## 6. Schema refinements and data backfills
 
 The final physical schema must include the refinements approved in HF-DB-003.
 
 | Refinement | Required implementation |
 |---|---|
-| Application CV ownership | Add `submitted_cv_id` and enforce candidate/CV ownership |
+| Application CV ownership | Application CV ID/version may both be NULL while awaiting CV evidence or both be present after supply; one-sided pairs are invalid. Enforce candidate/CV/version ownership. Assessment creation requires a supplied, validated CV version and pins that version (PO-PACK-02). |
 | CV evidence provenance | Add `cv_version_id` and link evidence to its source version |
 | Assessment organisation context | Add `organisation_id` where required for recruiter assessments |
 | Assessment evidence ownership | Add `assessment_id` |
@@ -564,7 +516,7 @@ Organisation roles are organisation-scoped.
 Therefore:
 
 - Do not seed organisation-specific roles as global shared records.
-- Create default organisation roles through an organisation provisioning service.
+- If approved role definitions and organisation provisioning are selected, create the corresponding organisation roles through a provisioning service. Role names, capabilities and initial-owner policy remain open under PO-PACK-07/08; this is not an approved seed set.
 - Apply the approved default role-permission mapping during organisation setup.
 - Ensure organisation-specific custom roles remain isolated to their organisation.
 - Prevent a user from assigning permissions they are not authorised to grant.
@@ -824,10 +776,35 @@ HF-DB-004 is ready for approval when:
 
 ## 17. Approval
 
-**Status:** Draft — Pending Approval
+**Status:** Draft — Phase 7B Reconciled Planning Requirements; Phase 6 Technical Lead Review Complete at Recorded Scope; Follow-up Validation and Security/Privacy Review Pending
 
-Approval of this document authorises the team to use it as the baseline for implementing Laravel database migrations, seeders and automated database tests.
+Approval of this document would establish a migration-planning baseline only after final technical/security review; it does not itself authorize migration execution, database modification, application implementation or production deployment.
 
 Approval does not automatically approve unresolved decisions listed in Section 15, nor does it authorise production deployment.
 
-**Next deliverable after approval:** Implementation of the approved database migrations, seeders, factories and database integrity tests in the HireFit Laravel backend.
+**Next deliverable after approval:** Separately authorized implementation planning; no implementation follows automatically from this draft.
+
+## 18. Phase 7B migration dependencies and approval boundary
+
+**Revision:** v1.2, 16 November 2026. This section supersedes any statement that approval of this draft alone authorizes migration implementation. HF-DB-004 remains a planning document and a draft; it contains no executable migration decision.
+
+The eventual migration strategy must account for these approved requirements, without selecting structures or final ordering before Technical Lead validation:
+
+- Reconcile application states, terminal transitions, withdrawal/cancellation actors, offer issue/deadline/extensions/expiry, reconsideration links, vacancy closure/reopening and application history.
+- Preserve at most one active application per candidate profile/vacancy, handle concurrent submission and vacancy state changes, idempotent retries and authorized replay, preserve immutable submitted CV/version and vacancy/version context, and profile/remediate duplicate history before enforcement.
+- Persist candidate-private drafts with configurable expiry and submit-time validation; physical representation remains unselected.
+- Support relational multiple evidence per project and nullable project name/description; determine physical association, referential ownership, index and backfill only after Technical Lead design. Keep the 46-table baseline unless separate inventory approval changes it.
+- Support immutable assessment history, challenge/outcome lineage and candidate/recruiter projections without assuming a new challenge table.
+- Keep recruiter notes excluded and general-purpose outside-application sharing deferred. Inspect existing JD ownership/authorization before proposing a shared-JD relation.
+
+Before migration design is finalized, resolve field and relation choices; referenced unique-key order and composite FKs; delete actions and child indexes; constraint/status validation; duplicate-data remediation; expand/contract and rollback behavior; RLS/runtime-role provisioning; job/retry and notification behavior; and retention/deletion interactions. This is a dependency checklist, not an approved migration sequence. No SQL, DDL, seed data, table structure, final ordering or deployment procedure is generated or approved here.
+
+PO-PACK-01 now requires ordinary recruiter assessment/evidence access and view/download to end on final rejection; separately authorized audit/legal access is not ordinary recruiter access. A migration design must preserve this policy across relevant state/access records without implying deletion or a retention/legal-hold period. Security/Privacy review remains independent and pending for draft access/expiry/deletion, withdrawal/rejection/cancellation enforcement, exceptional retained-record access, assessment disclosure/challenges, RLS/roles, audit and retention. Technical Lead approval at Phase 6/7B scope is not Security/Privacy approval. This policy does not authorize migration implementation.
+
+## 19. Requirements alignment and migration boundary — v1.3
+
+HF-DB-004 v1.3 is a migration planning document only and follows HF-SRS-001 v2.1 and HF-US-001 v2.2 through HF-DB-001 v2.4, HF-DB-002 v1.5 and HF-DB-003 v1.4. PO-PACK-01/02 are resolved in the current requirements baseline. CV remains optional at application submission; pair completeness, candidate/CV/version ownership, post-upload update and assessment provenance constraints require Technical Lead validation. Assessment creation requires a supplied and validated CV version; a later CV upload must not alter earlier assessment provenance. Do not infer DDL or execution authorization. The project-evidence association, persistent draft, offer/reconsideration/challenge persistence and notification preferences remain unselected. Any 47th table remains conditional on justified design and explicit inventory approval; current working inventory remains 46.
+
+This document does not authorize migrations, DDL, database creation/seeding or deployment. Migration order, key/index semantics, data profiling/backfill, rollback, RLS and runtime roles require Technical Lead and Security/Privacy review after physical schema decisions are resolved.
+
+**Revision:** v1.3, 17 November 2026. Updated current baseline references and documented requirements-driven migration dependencies. No migration/DDL or database change was made.

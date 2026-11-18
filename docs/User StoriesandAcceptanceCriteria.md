@@ -5,8 +5,9 @@
 |---|---|
 | Project | HireFit |
 | Document ID | HF-US-001 |
-| Version | 2.0 |
-| Status | Initial Two-Sided MVP Draft |
+| Version | 2.2 |
+| Status | Product Owner Approved Requirements Baseline — controlled PO-PACK-01/02 reconciliations |
+| Product Owner Approval Date | 18 November 2026 |
 | Primary Users | Job Seekers and Recruiters |
 | Supporting Users | Organisations and Platform Administrators |
 | Development Approach | Agile / Sprint-based |
@@ -44,6 +45,8 @@ Acceptance criteria use Given/When/Then scenarios or clearly testable conditions
 | Should Have | Important but not essential for initial release |
 | Could Have | Optional enhancement |
 | Won't Have | Excluded from the current release |
+| Deferred from MVP | Retained for future scope but excluded from MVP; not an MVP commitment |
+| Pending Product Owner decision | Scope or priority is unresolved and must not be treated as an approved MVP commitment |
 
 ## 1.4 Primary User Roles
 
@@ -215,6 +218,12 @@ Acceptance Criteria:
 6. I can provide project dates, complexity information and supporting evidence where available.
 7. The system must distinguish personal projects from employment-related projects where this information is supplied.
 8. The system must not automatically treat a technology appearing in a project as proof of professional expertise.
+9. A project may have multiple supporting evidence records, each associated with the candidate and relevant CV version.
+10. Project name and description may be absent. Missing project information must not be fabricated or treated as proof that I lack experience.
+11. Eligibility for assessment when project information is incomplete depends on the applicable workflow.
+12. The system preserves the current project state and evidence provenance; an immutable project edit-history requirement is not implied.
+
+**Traceability:** SRS §5.3, FR-068–075; Business Rules §5.3 (no BR ID assigned for project-evidence cardinality); DB2-OD-019, DB2-OD-030 and DB2-OD-031.
 
 ## US-031 — Manage my skills and qualifications
 
@@ -246,6 +255,9 @@ Acceptance Criteria:
 6. Changes must be recorded with appropriate timestamps.
 7. Changing visibility must not silently revoke or alter applications I have already submitted.
 8. The system must explain what information may be visible to recruiters when discoverability is enabled.
+9. Discovery does not grant access to a private CV, create application access or authorize general-purpose sharing outside an application workflow. General-purpose outside-application sharing is deferred from MVP.
+
+**Traceability:** FR-118–126; DB2-OD-011; SRS §5.4.
 
 # 4. Epic 3 — Job Description Management and Requirement Extraction
 
@@ -265,6 +277,9 @@ Acceptance Criteria:
 4. The system accepts valid submissions.
 5. The system stores the submitted job description for future reference.
 6. The system provides appropriate feedback when the submission is invalid.
+7. Candidate-initiated assessment may use only a job description the candidate owns or is explicitly authorised to use; discovering or viewing a vacancy does not itself grant access to a private job description.
+
+**Traceability:** FR-032; DB2-OD-020; SRS §4.4.
 
 ## US-010 — Extract job requirements
 
@@ -298,6 +313,9 @@ Acceptance Criteria:
 4. Updated requirements are used in subsequent assessments.
 5. Original job description content remains available for reference.
 6. A recruiter must review and confirm vacancy requirements before publication.
+7. Viewing a vacancy or its published information does not itself authorise access to a private job description for candidate-initiated assessment.
+
+**Traceability:** FR-032; DB2-OD-020; SRS §4.4.
 
 ## US-012 — Manage saved job descriptions
 
@@ -312,6 +330,9 @@ Acceptance Criteria:
 3. I can delete a job description.
 4. The system maintains ownership restrictions.
 5. Historical assessments must retain their relevant job description version references.
+6. Candidate-initiated assessment may use only a job description the candidate owns or is explicitly authorised to use.
+
+**Traceability:** FR-032; DB2-OD-020; SRS §4.4.
 
 # 5. Epic 4 — CV-to-Job Matching and Assessment
 
@@ -325,13 +346,16 @@ As a job seeker, I want to compare my CV against a specific job description so t
 
 Acceptance Criteria:
 
-1. Given I have a processed CV and a valid job description, when I initiate an assessment, then the system should create an assessment record.
+1. Given I have a processed CV and a job description I own or am explicitly authorised to use, when I initiate an assessment, then the system should create an assessment record.
 2. The system must associate the correct CV and job description versions.
 3. The matching engine must evaluate available candidate information.
 4. The system must evaluate mandatory and preferred requirements.
 5. The system must provide processing status.
 6. The system must not return a completed assessment when required processing has failed.
 7. A completed assessment must be available through the user's dashboard.
+8. Discovering or viewing a vacancy does not itself grant access to a private job description or the candidate's private CV.
+
+**Traceability:** FR-032, FR-127; DB2-OD-020; SRS §4.4.
 
 ## US-014 — View my overall compatibility score
 
@@ -422,6 +446,11 @@ Acceptance Criteria:
 8. The system prevents duplicate project counting against the same requirement.
 9. If no project count is specified, the system must not invent one.
 10. The report explains the classification of each relevant project.
+11. Project evidence contributes to the approved 25% relevant-experience category; it does not create a new weight or scoring dimension.
+12. Responsibilities alignment is the approved 20% category and assesses responsibilities actually performed, not project evidence as a substitute for demonstrated responsibilities.
+13. The approved category weights and scoring formula remain unchanged.
+
+**Traceability:** SRS §§5.1–5.3, FR-130–135; DB2-OD-019, DB2-OD-030 and DB2-OD-031.
 
 ## US-034 — Review assessment evidence
 
@@ -492,9 +521,13 @@ Acceptance Criteria:
 
 As a recruiter, I want to create an organisation profile so that I can represent my employer on HireFit and manage its vacancies.
 
-**Priority:** Must Have
+**Priority:** Pending Product Owner decision
 
-Acceptance Criteria:
+**MVP status:** Whether recruiters may create organisations independently, and the applicable creation, ownership and initial-permission conditions, remain unresolved. Do not assume the creator becomes an owner or administrator. DB2-OD-017 establishes organisation-level membership and permissions; it does not resolve creation or ownership. DB2-OD-027 defers verification.
+
+The draft creation criteria below are retained for history only. They are not approved MVP acceptance criteria and must not be used to infer a creation or ownership policy.
+
+Historical draft criteria (not approved for MVP):
 
 1. Given I am an authenticated recruiter, when I access organisation management, then I should be able to create an organisation profile.
 2. The system should collect required organisation information.
@@ -503,6 +536,8 @@ Acceptance Criteria:
 5. The creator must receive the initial organisation-owner or administrator permissions.
 6. The organisation must have a verification status.
 7. Creating an organisation must not automatically mark it as verified.
+
+**Traceability:** FR-082, FR-091; DB2-OD-017, DB2-OD-027; SRS §11.
 
 ## US-036 — Manage organisation information
 
@@ -525,6 +560,8 @@ As a recruiter, I want to request membership in an existing organisation so that
 
 **Priority:** Must Have
 
+**MVP status:** Recruiter registration/invitation and detailed membership-request conditions remain subject to Product Owner decision. Do not infer them from DB2-OD-017. The criteria below are draft workflow criteria and do not resolve those policies.
+
 Acceptance Criteria:
 
 1. I can search for or identify an existing organisation.
@@ -535,11 +572,15 @@ Acceptance Criteria:
 6. A rejected request must not grant access.
 7. Membership decisions must be recorded.
 
+**Traceability:** FR-083, FR-088–090; DB2-OD-017; recruiter registration/invitation and membership details remain open.
+
 ## US-038 — Manage recruiter membership
 
 As an organisation owner or authorised manager, I want to manage recruiter memberships so that only approved people can access organisation recruitment resources.
 
 **Priority:** Must Have
+
+**MVP status:** Organisation-level membership and permissions are approved for MVP under DB2-OD-017. Detailed role names, capabilities and initial ownership/administration conditions remain subject to Product Owner decision; the criteria below do not settle those policies.
 
 Acceptance Criteria:
 
@@ -551,11 +592,15 @@ Acceptance Criteria:
 6. Membership changes must be auditable.
 7. The system must prevent unauthorised users from changing their own organisation permissions.
 
+**Traceability:** FR-088–091; DB2-OD-017; detailed role and permission policy remains open.
+
 ## US-039 — Verify an organisation
 
 As a platform administrator, I want to review organisation verification submissions so that the platform can reduce fraudulent employer activity.
 
-**Priority:** Must Have
+**Priority:** Deferred from MVP (previously Must Have)
+
+**MVP status:** Verification submission, review, status management, administration and related notifications are explicitly deferred from MVP under DB2-OD-027. The following criteria are retained as future-scope traceability, not MVP acceptance criteria.
 
 Acceptance Criteria:
 
@@ -567,6 +612,8 @@ Acceptance Criteria:
 6. The system must notify the relevant organisation owner about the decision.
 7. Verification status must be visible to authorised platform users.
 8. Administrative decisions must be auditable.
+
+**Traceability:** FR-085–087 and FR-164; DB2-OD-027; SRS §11.5.
 
 # 8. Epic 7 — Vacancy Management
 
@@ -630,11 +677,13 @@ Acceptance Criteria:
 
 1. I can publish a vacancy when all required fields are complete.
 2. The vacancy must have reviewed and confirmed requirements.
-3. The organisation must satisfy the configured publication verification policy.
+3. The system must satisfy applicable publication eligibility requirements and authorisation; organisation verification is deferred from MVP and is not a publication prerequisite.
 4. The system changes the vacancy status to published.
 5. Published vacancies become available through job discovery.
 6. Unauthorised recruiters cannot publish vacancies.
 7. The system records the publication event.
+
+**Traceability:** FR-095, FR-103; Business Rules BR-072–074 and §5.5; DB2-OD-027.
 
 ## US-044 — Close or archive a vacancy
 
@@ -649,6 +698,10 @@ Acceptance Criteria:
 3. Existing applications remain accessible according to their permissions and retention policies.
 4. The system records the closure event.
 5. I can view archived vacancies where authorised.
+6. An authorised organisation administrator or recruitment manager can reopen a vacancy; reopening permits new eligible applications but does not reactivate terminal applications.
+7. Closing a vacancy alone does not revoke ordinary recruiter access to applications still under active review.
+
+**Traceability:** FR-096–103; SRS §5.6; Phase 6A vacancy-reopening approval (no separate decision ID).
 
 ## US-045 — Manage my organisation's vacancies
 
@@ -713,6 +766,9 @@ Acceptance Criteria:
 5. The assessment identifies mandatory requirement gaps.
 6. The assessment does not automatically submit an application.
 7. I can access the completed assessment from my account.
+8. Candidate-initiated assessment may use only a job description the candidate owns or is explicitly authorised to use. Discovering or viewing a vacancy does not itself grant access to a private job description or the candidate's private CV.
+
+**Traceability:** FR-032, FR-107; DB2-OD-020; SRS §4.4.
 
 ## US-049 — Apply for a vacancy
 
@@ -723,14 +779,26 @@ As a job seeker, I want to submit an application for a vacancy so that the recru
 Acceptance Criteria:
 
 1. I can apply to an eligible published vacancy.
-2. I can select the CV version to submit.
+2. If I provide a CV, I can select the eligible CV version to submit; this story does not make CV provision mandatory.
 3. The system validates application requirements.
 4. The application is associated with my account and the selected vacancy.
-5. The application records the submitted CV version.
+5. The submitted application preserves its candidate, vacancy, applicable vacancy version and submission time. If a CV is supplied at submission, its exact version is recorded. If CV evidence is supplied later, the system associates it through an explicit, auditable evidence action without changing the original candidate/vacancy submission context.
 6. The system confirms successful submission.
-7. I cannot submit duplicate active applications for the same vacancy unless explicitly permitted.
+7. I cannot submit more than one active submitted application for the same candidate profile and vacancy; `SUBMITTED`, `UNDER_REVIEW`, `SHORTLISTED` and `OFFERED` while awaiting response are active.
 8. The application becomes visible to appropriately authorised recruiters.
 9. The system records the submission date and initial status.
+10. I can save, resume, edit and delete my own private application draft.
+11. A draft is not a submitted application, is not visible to recruiters, does not create an assessment record and does not consume the active-application allowance.
+12. Submitting a draft triggers the applicable eligibility and application validation and creates the normal submitted-application snapshot.
+13. Inactivity expiry for drafts is configurable; no fixed duration is assumed.
+14. A draft remains distinct from the submitted application status lifecycle; `DRAFT` is not thereby added as a submitted status.
+15. CV submission is optional. I can submit an otherwise eligible application without a CV.
+16. If I submit without a CV, the application is identifiable as awaiting CV evidence and is not eligible for assessment.
+17. Once I provide a CV and it is validated, the application may become eligible for assessment if all other prerequisites are met.
+18. The exact CV version used for an assessment is recorded as provenance. A later CV upload does not silently replace or alter the version used by an existing assessment.
+19. If CV evidence is added after submission, the application CV association is made through an explicit, auditable action; the original submission context remains unchanged.
+
+**Traceability:** FR-108–110; Business Rules BR-093–096 and BR-104; DB2-OD-002 / DB3-OD-007; Phase 6B persistent-draft approval; SRS §5.6.
 
 ## US-050 — Track my applications
 
@@ -747,21 +815,36 @@ Acceptance Criteria:
 5. I can access the application details.
 6. I cannot view another job seeker's applications.
 7. The system must maintain application history.
+8. For an offer, I can view the response deadline and accept or decline before it expires.
+9. I am informed of the resulting offer status; expiry is shown as `OFFER_EXPIRED`, distinct from decline.
+10. For my own application assessment, I can view only the approved candidate-facing summary: completion date, approved overall and category scores, evidence coverage, relevant evidence explanations, missing or uncertain evidence, assessment version and source context.
+11. I can formally challenge a disputed score, explanation or evidence in my own application assessment. An authorised reviewer may uphold it, correct factual information or request a new assessment.
+12. The challenge outcome and explanation are recorded, previous assessment versions remain available under applicable controls, I receive an outcome notification, and a challenge does not automatically change my application status.
+13. Access to an assessment summary after withdrawal is subject to applicable retention and account-access policies; continued access is not guaranteed by this story.
+14. Candidate summaries exclude recruiter deliberations, confidential organisation information, other candidates' data, fraud/security signals, moderation/abuse data and internal security metadata.
+15. If an application has no supplied CV, its details identify it as awaiting CV evidence; this indication is not an additional application lifecycle status.
+
+**Traceability:** FR-055–056, FR-111–113, FR-150; Business Rules BR-097 and BR-100–104; DB2-OD-002 / DB3-OD-007, DB2-OD-010; Phase 6A assessment-challenge approval. No challenge-specific BR ID or verification evidence ID is assigned.
 
 ## US-051 — Withdraw an application
 
 As a job seeker, I want to withdraw an application where permitted so that I can control my participation in a recruitment process.
 
-**Priority:** Should Have
+**Priority:** Must Have
 
 Acceptance Criteria:
 
-1. I can request withdrawal of an eligible application.
-2. The system validates whether withdrawal is permitted under the application lifecycle.
-3. A successful withdrawal updates the application status.
-4. The system records the withdrawal.
-5. The recruiter is notified where appropriate.
-6. Historical application records are not silently erased.
+1. I can withdraw an application in `SUBMITTED`, `UNDER_REVIEW`, `SHORTLISTED` or `OFFERED` before acceptance, after confirming the withdrawal.
+2. Withdrawal is immediate and terminal for that application.
+3. The system records the initiating actor and time and notifies the organisation.
+4. Withdrawal immediately revokes ordinary recruiter viewing, downloading, new assessment access and recruitment use of that application.
+5. Withdrawal does not silently erase retained application, assessment or status-history records. Retained records remain subject to applicable authorization, legitimate purpose, retention and audit controls and must not be reused for another recruitment assessment.
+6. After acceptance, employment or contract termination is outside this application-withdrawal story.
+7. Reapplication after withdrawal is permitted only while the vacancy accepts applications and creates a new application ID; it does not reactivate the withdrawn application or restore recruiter access to it.
+
+Rejection remains distinct from withdrawal. On final rejection, ordinary recruiter review access to the application assessment and supporting assessment evidence ends; recruiters cannot view or download this material through ordinary recruitment workflows. Any exceptional audit or legal access must be independently authorised and is not ordinary recruiter access. This does not establish retention, deletion or legal-hold periods. Candidate access to their own permitted assessment summary follows the separately approved candidate-access policy. Withdrawal retains its separate approved access-revocation rules. See the PO-PACK-01 decision record.
+
+**Traceability:** FR-110–117; Business Rules BR-097 and BR-100–104, §5.6; DB2-OD-002 / DB3-OD-007, DB2-OD-009; Phase 6B withdrawal clarification; SRS §5.7.
 
 # 10. Epic 9 — Candidate Discovery and Matching
 
@@ -782,6 +865,10 @@ Acceptance Criteria:
 5. Candidate discovery must not expose private CV documents automatically.
 6. The system must record relevant access and discovery activity.
 7. Candidate results must be restricted to legitimate recruitment use.
+
+**MVP policy boundary:** Discovery access, application access, visibility after application or withdrawal, and general-purpose sharing outside application workflows are separate. The unresolved visibility rules are listed in Section 20; discovery must not imply private CV access or outside-application sharing.
+
+**Traceability:** FR-118–126; DB2-OD-011; SRS §5.4. Visibility after application/withdrawal remains a Product Owner decision.
 
 ## US-053 — Search and filter candidates
 
@@ -840,9 +927,11 @@ Acceptance Criteria:
 
 As a recruiter, I want to compare eligible candidates against the same vacancy so that I can review their relative suitability consistently.
 
-**Priority:** Must Have
+**Priority:** Pending Product Owner decision
 
-Acceptance Criteria:
+**MVP status:** Candidate comparison and ranking policy remain unresolved. The following draft criteria are retained for history only and are not approved MVP acceptance criteria.
+
+Existing draft criteria (not approved for MVP):
 
 1. I can select multiple eligible candidates for comparison.
 2. All candidates must be assessed against the same vacancy version and scoring configuration for a valid comparison.
@@ -852,6 +941,8 @@ Acceptance Criteria:
 6. The system must not imply that a higher score guarantees better job performance.
 7. Missing evidence and insufficient coverage must be visible.
 8. Comparisons must respect candidate privacy and access permissions.
+
+**Traceability:** FR-138; Product Owner decision required; detailed access and ranking policy remains open.
 
 ## US-057 — Review candidate evidence
 
@@ -917,12 +1008,22 @@ Acceptance Criteria:
 5. The system records the responsible recruiter and timestamp.
 6. Relevant candidates receive status notifications.
 7. Unauthorised recruiters cannot modify application records.
+8. Permitted transitions are `SUBMITTED` to `UNDER_REVIEW`; `UNDER_REVIEW` to `SHORTLISTED` or `REJECTED`; `SHORTLISTED` to `UNDER_REVIEW`, `OFFERED` or `REJECTED`; and `OFFERED` to `ACCEPTED`, `DECLINED`, `REJECTED` or `OFFER_EXPIRED`. Returning from `SHORTLISTED` to `UNDER_REVIEW` requires a reason.
+9. An authorised recruiter issuing an offer makes an explicit offer decision and sets a candidate response deadline. An authorised extension is made before expiry and includes a reason. No fixed default duration is assumed.
+10. The candidate can accept or decline before the response deadline. If no response is received by expiry, the outcome is `OFFER_EXPIRED`, distinct from decline or rejection.
+11. Organisation cancellation is permitted only from `SUBMITTED`, `UNDER_REVIEW`, `SHORTLISTED` or `OFFERED`, and only in exceptional circumstances when approved by an authorised organisation administrator or recruitment manager. On approval, the application status changes to `CANCELLED`, which is terminal. A reason is mandatory; the reason, approving actor, timestamp and previous status are recorded. The candidate is notified where appropriate. Cancellation is not a substitute for rejection.
+12. Reconsideration is exceptional and distinct from ordinary reapplication. An authorised organisation administrator or recruitment manager may approve reconsideration without reopening the vacancy, subject to normal vacancy and candidate eligibility checks. Reconsideration creates a new application ID linked to the rejected application; the original remains terminal and unchanged. The reason, authorising person and time are recorded. The new application does not restore ordinary recruiter access to the original rejected application.
+13. `WITHDRAWN`, `CANCELLED`, `ACCEPTED`, `DECLINED`, `REJECTED` and `OFFER_EXPIRED` are terminal. No ordinary transition out of a terminal state is permitted.
+
+**Traceability:** FR-111–117; Business Rules BR-097 and BR-100–104, §5.6; DB2-OD-002 / DB3-OD-007, DB2-OD-009; Phase 6A and Phase 6B lifecycle decisions.
 
 ## US-061 — Record recruitment notes
 
 As a recruiter, I want to record internal recruitment notes so that authorised team members can maintain relevant evaluation context.
 
-**Priority:** Should Have
+**Priority:** Deferred from MVP (previously Should Have)
+
+**MVP status:** Recruiter notes are explicitly deferred from MVP under DB2-OD-025 until scope, visibility and retention are defined. The existing criteria are retained as future-scope history and are not MVP acceptance criteria.
 
 Acceptance Criteria:
 
@@ -932,6 +1033,8 @@ Acceptance Criteria:
 4. Notes must not be exposed to job seekers.
 5. Note creation and significant changes must be auditable.
 6. Notes must comply with the platform's privacy and retention policies.
+
+**Traceability:** FR-153, FR-156; DB2-OD-025; Deferred from MVP.
 
 # 12. Epic 11 — AI Explanations and Recommendations
 
@@ -957,15 +1060,19 @@ Acceptance Criteria:
 
 As a recruiter, I want HireFit to highlight relevant differences between candidates so that I can focus on meaningful evidence when reviewing applications.
 
-**Priority:** Should Have
+**Priority:** Pending Product Owner decision (score ordering only)
 
-Acceptance Criteria:
+**MVP status:** Candidate comparison and ranking policy remain unresolved. The following draft criteria are retained for history only and are not approved MVP acceptance criteria.
+
+Existing draft criteria (not approved for MVP):
 
 1. The system identifies relevant differences in skills, experience and project evidence.
 2. The system uses consistent assessment criteria.
 3. The system identifies differences in evidence coverage.
 4. The system avoids unsupported claims about candidate quality.
 5. The system does not make an autonomous hiring or rejection decision.
+
+**Traceability:** FR-138; Product Owner decision required; comparison and ranking policy remains open.
 
 ## US-064 — Receive assessment limitations
 
@@ -1030,6 +1137,9 @@ Acceptance Criteria:
 5. The report includes recommendations.
 6. The report is generated in a readable PDF format.
 7. Only authorised users can download their reports.
+8. Downloading my own report does not determine whether I may share it outside HireFit; that policy remains separate from general-purpose candidate sharing, which is deferred from MVP.
+
+**Traceability:** FR-058; DB2-OD-011 applies to general-purpose sharing, not this in-platform download; external report-sharing policy remains open.
 
 ## US-065 — View the recruiter dashboard
 
@@ -1109,6 +1219,9 @@ Acceptance Criteria:
 3. The notification communicates the updated status.
 4. Notifications must not expose confidential recruiter notes.
 5. Duplicate notifications must be controlled.
+6. Offer acceptance, decline or expiry is communicated to the candidate through the supported application-status notification behavior. Notification channels and delivery guarantees remain open.
+
+**Traceability:** FR-113; SRS §5.6; notification channel and delivery guarantees remain a Product Owner decision.
 
 ## US-070 — Receive new application notifications
 
@@ -1216,10 +1329,12 @@ Acceptance Criteria:
 
 1. I can review relevant user and organisation account information.
 2. I can suspend or reactivate accounts where authorised.
-3. I can review organisation verification status.
+3. Organisation verification status review is deferred from MVP under DB2-OD-027 and is not an MVP acceptance criterion.
 4. Significant administrative actions are recorded.
 5. Account suspension must revoke applicable access.
 6. Administrative access to private candidate information must remain restricted by operational necessity and permissions.
+
+**Traceability:** FR-164; DB2-OD-027; organisation verification administration is deferred from MVP.
 
 # 17. MVP Prioritisation
 
@@ -1229,12 +1344,12 @@ Acceptance Criteria:
 | Job Seeker Profile and CV | US-005 to US-008, US-029 to US-032 | Must |
 | Job Description Processing | US-009 to US-012 | Must / Should |
 | Matching and Assessment | US-013 to US-018, US-033 to US-034 | Must |
-| AI Explanations | US-019 to US-021, US-062 to US-064 | Must / Should |
-| Organisation Management | US-035 to US-039 | Must |
+| AI Explanations | US-019 to US-021, US-062 to US-064 | Must / Should / Pending decision |
+| Organisation Management | US-035 to US-039 | Must / Deferred / Pending decision |
 | Vacancy Management | US-040 to US-045 | Must |
-| Job Discovery and Applications | US-046 to US-051 | Must / Should |
-| Candidate Discovery | US-052 to US-057 | Must |
-| Shortlisting and Recruitment | US-058 to US-061 | Must / Should |
+| Job Discovery and Applications | US-046 to US-051 | Must |
+| Candidate Discovery | US-052 to US-057 | Must / Pending decision |
+| Shortlisting and Recruitment | US-058 to US-061 | Must / Deferred |
 | Dashboards and History | US-022 to US-024, US-065 to US-067 | Must / Should |
 | Notifications | US-068 to US-070 | Must / Should |
 | Privacy | US-025, US-026, US-071 | Must |
@@ -1265,9 +1380,15 @@ For matching-engine stories, completion also requires:
 - Missing evidence and low-coverage tests.
 - Consistent assessment methodology tests for both user groups.
 
+### Requirements traceability
+
+Corrected stories identify applicable existing FRs, Business Rules and Product Owner decision records. The Requirements Register remains the canonical cross-document register. Where a Business Rule identifier or verification evidence does not exist, record that gap in the appropriate existing governance process rather than inventing an identifier or claiming verification.
+
 # 19. Future User Stories
 
 The following remain outside the MVP unless separately approved:
+
+The following existing story capabilities are explicitly deferred from MVP and retained for future scope: organisation verification (US-039 and the verification-status criterion in US-072) under DB2-OD-027; recruiter notes (US-061) under DB2-OD-025; and general-purpose candidate sharing outside application workflows under DB2-OD-011. Their existing story identifiers and history are retained. Deferred functionality is not an MVP commitment.
 
 - Advanced recruitment agency management.
 - Bulk candidate CV uploads.
@@ -1286,29 +1407,40 @@ The following remain outside the MVP unless separately approved:
 
 # 20. Outstanding Product Decisions
 
-The following decisions require resolution before the affected workflows are implemented:
+The following Product Owner questions remain open and must not be resolved by these draft stories or their historical criteria:
 
-1. Exact information visible to recruiters during candidate discovery.
-2. Whether original CV downloads are permitted during discovery or only after an application.
-3. Whether organisation verification is mandatory before vacancy publication.
-4. Whether recruiters can create organisations without manual verification.
-5. Initial organisation permission roles and their capabilities.
-6. Whether multiple recruiters can manage the same vacancy.
-7. Application withdrawal rules.
-8. Whether candidates can hide their profiles from specific organisations.
-9. Whether recruiter comparison is available to all organisation members or only authorised roles.
-10. Which notification channels are included in the initial release.
-11. Whether internal recruiter notes are included in the first production release.
-12. Whether assessment reports can be shared outside HireFit.
+1. What recruiter registration and invitation routes are permitted?
+2. May recruiters create organisations independently, and what organisation creation, ownership and initial permission conditions apply? DB2-OD-017 and DB2-OD-027 do not resolve this.
+3. What detailed organisation roles, capabilities, membership-request and multi-recruiter vacancy-management rules apply?
+4. Are additional supporting documents beyond the CV supported?
+5. What discovery and visibility rules apply after application and withdrawal, separately from application access and general-purpose sharing?
+6. Under what retention and account-access policies may a candidate access an assessment summary after withdrawal?
+7. What retained access, actors and purposes apply after organisation cancellation?
+8. Which notification channels and delivery guarantees are required?
+9. What candidate comparison and ranking policy is permitted, and which recruiter roles may use it?
+10. What monetisation model applies?
+11. What, if any, assessment-report sharing outside HireFit is permitted? This is separate from general-purpose candidate sharing, which is deferred from MVP under DB2-OD-011.
 
-These decisions must be documented and approved before implementation.
+Organisation verification is deferred from MVP under DB2-OD-027 and is not a vacancy-publication prerequisite; this is not an open policy question. Withdrawal eligibility, confirmation, terminality and its access consequences are approved under FR-117, DB2-OD-009 withdrawal conditions and Phase 6B; recruiter notes are deferred under DB2-OD-025. These settled/deferred matters must not remain stated as unresolved decisions.
+
+Any remaining business policy must be documented and approved before the affected workflow is treated as settled for implementation.
 
 # 21. Document Approval
 
 | Role | Approval |
 |---|---|
-| Product Owner | Pending |
+| Product Owner | Approved — 18 November 2026 (v2.2 controlled PO-PACK-02 change; v2.1 approval dated 17 November 2026) |
 | Technical Lead | Pending |
-| QA Representative | Pending |
+| Security/Privacy Reviewer | Pending |
+| QA Representative | In Progress |
+
+## 21.1 Controlled revision history
+
+| Version | Date | Change | Authority/status |
+|---|---|---|---|
+| 2.1 | 17 November 2026 | Reconciled US-050 and the outstanding-decision list to the explicit PO-PACK-01 outcome: final rejection ends ordinary recruiter assessment/evidence view and download; exceptional audit/legal access is separately authorised; retention and candidate-owned summary access remain separate. | Product Owner decision received 17 November 2026. Technical Lead validation, Security/Privacy review and QA acceptance remain pending. |
+| 2.2 | 18 November 2026 | Reconciled US-049/US-050 to PO-PACK-02: CV optional at submission; no-CV applications await CV evidence and cannot be assessed; a supplied/validated CV is required before assessment; assessment provenance retains the exact CV version. | Product Owner decision received 18 November 2026. Technical Lead validation, Security/Privacy review and QA acceptance remain pending. |
+
+HF-US-001 v2.2 supersedes v2.1 for the controlled PO-PACK-02 reconciliation and v2.0 for the earlier PO-PACK-01 correction. HF-SRS-001 v2.1 is the corresponding controlled requirements baseline. These revisions do not authorize implementation.
 
 **Document End**

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-label="D09 — Matching and Assessment Architecture">
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#536477"/></marker></defs>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#203348} .title{font-size:32px;font-weight:700} .subtitle{font-size:17px;fill:#526477} .group{font-size:18px;font-weight:700} .node{font-size:17px;font-weight:650;text-anchor:middle} .sub{font-size:13px;fill:#536477;text-anchor:middle} .edge{font-size:13px;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round} .note{font-size:16px} .small{font-size:13px} .legend{font-size:14px;font-weight:600}</style>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="54" y="56" class="title">D09 — Matching and Assessment Architecture</text><text x="56" y="87" class="subtitle">Versioned input → evidence evaluation → separate category scoring → explanations and authorized projections</text>
+<rect x="55" y="150" width="1690" height="710" rx="22" fill="#F1ECFA" fill-opacity="0.42" stroke="#7253A3" stroke-width="2"/>
+<rect x="95" y="650" width="1610" height="210" rx="22" fill="#EAF2FF" fill-opacity="0.42" stroke="#285A9F" stroke-width="2"/>
+<path d="M 305,250 L 332.5,250 L 332.5,350 L 360,350" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="332.5" y="292.0" class="edge">candidate facts</text>
+<path d="M 305,450 L 332.5,450 L 332.5,350 L 360,350" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="332.5" y="392.0" class="edge">requirements</text>
+<path d="M 580,350 L 607.5,350 L 607.5,350 L 635,350" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 855,350 L 882.5,350 L 882.5,210 L 910,210" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 855,350 L 882.5,350 L 882.5,360 L 910,360" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 855,350 L 882.5,350 L 882.5,530 L 910,530" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1130,210 L 1157.5,210 L 1157.5,350 L 1185,350" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1130,360 L 1157.5,360 L 1157.5,350 L 1185,350" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1130,530 L 1157.5,530 L 1157.5,350 L 1185,350" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1405,350 L 1432.5,350 L 1432.5,240 L 1460,240" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1405,350 L 1432.5,350 L 1432.5,430 L 1460,430" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1570.0,340 L 1570.0,380.0 L 1570.0,380.0 L 1570.0,420" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1680,475 L 1700,610 L 300,610 L 300,715" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 460,725 L 495.0,725 L 495.0,725 L 530,725" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1640,475 L 1650,625 L 1100,625 L 1100,715" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1260,725 L 1295.0,725 L 1295.0,725 L 1330,725" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="85" y="240" width="220" height="105" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<path d="M 104.00,280.83 L 113.33,280.83 L 119.17,286.67 L 119.17,304.17 L 102.83,304.17 L 102.83,282.00 L 104.00,280.83" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 113.33,280.83 L 113.33,286.67 L 119.17,286.67" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 106.33,292.50 L 115.67,292.50" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 106.33,297.17 L 115.67,297.17" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="205.0" y="284.5" class="node">CV / profile</text>
+<text x="205.0" y="307.5" class="node">snapshot</text>
+<text x="205.0" y="332" class="sub" font-size="11px">validated version for assessment</text>
+<rect x="85" y="440" width="220" height="105" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<path d="M 104.00,480.83 L 113.33,480.83 L 119.17,486.67 L 119.17,504.17 L 102.83,504.17 L 102.83,482.00 L 104.00,480.83" fill="none" stroke="#B8671D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 113.33,480.83 L 113.33,486.67 L 119.17,486.67" fill="none" stroke="#B8671D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 106.33,492.50 L 115.67,492.50" fill="none" stroke="#B8671D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 106.33,497.17 L 115.67,497.17" fill="none" stroke="#B8671D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="205.0" y="484.5" class="node">JD / vacancy</text>
+<text x="205.0" y="507.5" class="node">requirement snapshot</text>
+<text x="205.0" y="532" class="sub">exact version by context</text>
+<rect x="360" y="340" width="220" height="120" rx="14" fill="#F1ECFA" stroke="#7253A3" stroke-width="2.5"/>
+<path d="M 376.67,400.00 L 384.83,400.00" fill="none" stroke="#7253A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 387.17,400.00 L 395.33,400.00" fill="none" stroke="#7253A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 386.00,390.67 L 386.00,397.67" fill="none" stroke="#7253A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 386.00,402.33 L 386.00,409.33" fill="none" stroke="#7253A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 375.50,396.50 L 375.50,403.50 L 377.83,405.83 L 381.33,405.83 L 383.67,403.50 L 383.67,396.50 L 381.33,394.17 L 377.83,394.17 L 375.50,396.50" fill="none" stroke="#7253A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 388.33,389.50 L 395.33,389.50 L 395.33,396.50 L 388.33,396.50 L 388.33,389.50" fill="none" stroke="#7253A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 388.33,403.50 L 395.33,403.50 L 395.33,410.50 L 388.33,410.50 L 388.33,403.50" fill="none" stroke="#7253A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480.0" y="397.0" class="node">Requirement</text>
+<text x="480.0" y="420.0" class="node">normalization</text>
+<rect x="635" y="340" width="220" height="120" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<path d="M 651.67,400.00 L 659.83,400.00" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 662.17,400.00 L 670.33,400.00" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 661.00,390.67 L 661.00,397.67" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 661.00,402.33 L 661.00,409.33" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 650.50,396.50 L 650.50,403.50 L 652.83,405.83 L 656.33,405.83 L 658.67,403.50 L 658.67,396.50 L 656.33,394.17 L 652.83,394.17 L 650.50,396.50" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 663.33,389.50 L 670.33,389.50 L 670.33,396.50 L 663.33,396.50 L 663.33,389.50" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 663.33,403.50 L 670.33,403.50 L 670.33,410.50 L 663.33,410.50 L 663.33,403.50" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="755.0" y="397.0" class="node">Authorized evidence</text>
+<text x="755.0" y="420.0" class="node">retrieval</text>
+<rect x="910" y="200" width="220" height="100" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<text x="1020.0" y="247.0" class="node">Skills +</text>
+<text x="1020.0" y="270.0" class="node">qualifications</text>
+<rect x="910" y="350" width="220" height="120" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="1020.0" y="407.0" class="node">Relevant project</text>
+<text x="1020.0" y="430.0" class="node">experience</text>
+<rect x="910" y="520" width="220" height="100" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="1020.0" y="567.0" class="node">Responsibilities</text>
+<text x="1020.0" y="590.0" class="node">alignment</text>
+<rect x="1185" y="340" width="220" height="120" rx="14" fill="#F1ECFA" stroke="#7253A3" stroke-width="2.5"/>
+<path d="M 1202.83,388.33 L 1214.50,388.33 L 1219.17,393.00 L 1219.17,411.67 L 1202.83,411.67 L 1202.83,388.33" fill="none" stroke="#7253A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1214.50,388.33 L 1214.50,393.00 L 1219.17,393.00" fill="none" stroke="#7253A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1206.33,398.83 L 1215.67,398.83" fill="none" stroke="#7253A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1206.33,403.50 L 1215.67,403.50" fill="none" stroke="#7253A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1206.33,408.17 L 1212.17,408.17" fill="none" stroke="#7253A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1305.0" y="402.0" class="node">Scoring aggregation</text>
+<text x="1305.0" y="447" class="sub">approved weights unchanged</text>
+<rect x="1460" y="230" width="220" height="110" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<path d="M 1479.00,273.33 L 1488.33,273.33 L 1494.17,279.17 L 1494.17,296.67 L 1477.83,296.67 L 1477.83,274.50 L 1479.00,273.33" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1488.33,273.33 L 1488.33,279.17 L 1494.17,279.17" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1481.33,285.00 L 1490.67,285.00" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1481.33,289.67 L 1490.67,289.67" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1580.0" y="282.0" class="node">Evidence +</text>
+<text x="1580.0" y="305.0" class="node">explanation</text>
+<rect x="1460" y="420" width="220" height="110" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<path d="M 1477.83,463.33 L 1489.50,463.33 L 1494.17,468.00 L 1494.17,486.67 L 1477.83,486.67 L 1477.83,463.33" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1489.50,463.33 L 1489.50,468.00 L 1494.17,468.00" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1481.33,473.83 L 1490.67,473.83" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1481.33,478.50 L 1490.67,478.50" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1481.33,483.17 L 1487.17,483.17" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1580.0" y="472.0" class="node">Immutable assessment</text>
+<text x="1580.0" y="495.0" class="node">version</text>
+<rect x="145" y="715" width="315" height="95" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<path d="M 171.00,750.83 L 180.33,754.33 L 180.33,761.33 L 178.00,767.17 L 174.50,770.67 L 171.00,773.00 L 167.50,770.67 L 164.00,767.17 L 161.67,761.33 L 161.67,754.33 L 171.00,750.83" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 166.33,762.50 L 169.83,766.00 L 175.67,759.00" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="312.5" y="764.5" class="node" font-size="14px">Candidate authorization</text>
+<text x="312.5" y="797" class="sub">own eligible assessment only</text>
+<rect x="530" y="715" width="330" height="95" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<path d="M 556.00,752.00 L 559.50,753.17 L 560.67,756.67 L 559.50,760.17 L 556.00,761.33 L 552.50,760.17 L 551.33,756.67 L 552.50,753.17 L 556.00,752.00" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 546.67,773.00 L 546.67,769.50 L 549.00,766.00 L 552.50,763.67 L 559.50,763.67 L 563.00,766.00 L 565.33,769.50 L 565.33,773.00 L 546.67,773.00" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="705.0" y="764.5" class="node" font-size="14px">Candidate-safe projection</text>
+<text x="705.0" y="797" class="sub" font-size="11px">approved scores, coverage, evidence</text>
+<rect x="945" y="715" width="315" height="95" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<path d="M 971.00,750.83 L 980.33,754.33 L 980.33,761.33 L 978.00,767.17 L 974.50,770.67 L 971.00,773.00 L 967.50,770.67 L 964.00,767.17 L 961.67,761.33 L 961.67,754.33 L 971.00,750.83" fill="none" stroke="#B8671D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 966.33,762.50 L 969.83,766.00 L 975.67,759.00" fill="none" stroke="#B8671D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1112.5" y="764.5" class="node" font-size="14px">Recruiter authorization</text>
+<text x="1112.5" y="797" class="sub" font-size="11px">organization + application context</text>
+<rect x="1330" y="715" width="330" height="95" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<path d="M 1356.00,752.00 L 1359.50,753.17 L 1360.67,756.67 L 1359.50,760.17 L 1356.00,761.33 L 1352.50,760.17 L 1351.33,756.67 L 1352.50,753.17 L 1356.00,752.00" fill="none" stroke="#B8671D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1346.67,773.00 L 1346.67,769.50 L 1349.00,766.00 L 1352.50,763.67 L 1359.50,763.67 L 1363.00,766.00 L 1365.33,769.50 L 1365.33,773.00 L 1346.67,773.00" fill="none" stroke="#B8671D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1505.0" y="764.5" class="node">Recruiter projection</text>
+<text x="1505.0" y="797" class="sub">independently scoped fields</text>
+<text x="75" y="184" class="group" fill="#7253A3">Assessment pipeline — proposed components</text>
+<text x="115" y="684" class="group" fill="#285A9F">Separate audience authorization and projection — independent checks</text>
+<text x="80" y="910" class="note" fill="#34485B" text-anchor="start"><tspan x="80" dy="0">Experience compares project type/count, direct vs related evidence, similarity, complexity, contribution, recency and quality; count each project once per criterion.</tspan></text>
+<text x="80" y="944" class="note" fill="#34485B" text-anchor="start"><tspan x="80" dy="0">Missing evidence = unknown, not proof of absence; no weights changed.</tspan></text>
+<text x="80" y="978" class="note" fill="#34485B" text-anchor="start"><tspan x="80" dy="0">PO-PACK-02: CV optional at submission; application waits for evidence; assessment requires supplied, validated CV and pins its version.</tspan></text>
+<rect x="56" y="1002" width="15" height="13" rx="3" fill="#285A9F"/><text x="78" y="1014" class="small">Core/data</text>
+<rect x="205" y="1002" width="15" height="13" rx="3" fill="#24786B"/><text x="227" y="1014" class="small">Candidate/org</text>
+<rect x="395" y="1002" width="15" height="13" rx="3" fill="#7253A3"/><text x="417" y="1014" class="small">Identity/assessment</text>
+<rect x="650" y="1002" width="15" height="13" rx="3" fill="#B8671D"/><text x="672" y="1014" class="small">Recruitment/files</text>
+<rect x="880" y="1002" width="15" height="13" rx="3" fill="#AE3945"/><text x="902" y="1014" class="small">Unresolved / approval gate</text>
+<rect x="1190" y="1002" width="15" height="13" rx="3" fill="#627180"/><text x="1212" y="1014" class="small">Operations/history</text>
+<line x1="54" y1="1035" x2="1746" y2="1035" stroke="#D6DEE7"/><text x="56" y="1068" class="small" fill="#627180">PROPOSED DESIGN • review gates remain open</text>
+<text x="1740" y="1068" class="small" text-anchor="end" fill="#627180">HireFit • Proposed • source/render pair</text></svg>

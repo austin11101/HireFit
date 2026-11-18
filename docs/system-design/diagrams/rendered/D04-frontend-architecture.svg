@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-label="D04 — Frontend Architecture">
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#536477"/></marker></defs>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#203348} .title{font-size:32px;font-weight:700} .subtitle{font-size:17px;fill:#526477} .group{font-size:18px;font-weight:700} .node{font-size:17px;font-weight:650;text-anchor:middle} .sub{font-size:13px;fill:#536477;text-anchor:middle} .edge{font-size:13px;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round} .note{font-size:16px} .small{font-size:13px} .legend{font-size:14px;font-weight:600}</style>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="54" y="56" class="title">D04 — Frontend Architecture</text><text x="56" y="87" class="subtitle">Single frontend application, two distinct route shells and shared platform components</text>
+<rect x="65" y="155" width="1670" height="245" rx="22" fill="#EAF2FF" fill-opacity="0.42" stroke="#285A9F" stroke-width="2"/>
+<rect x="65" y="465" width="800" height="405" rx="22" fill="#E5F5F2" fill-opacity="0.42" stroke="#24786B" stroke-width="2"/>
+<rect x="935" y="465" width="800" height="405" rx="22" fill="#FFF1E4" fill-opacity="0.42" stroke="#B8671D" stroke-width="2"/>
+<path d="M 430,245 L 475.0,245 L 475.0,245 L 520,245" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 820,245 L 865.0,245 L 865.0,245 L 910,245" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 910,245 L 847.5,245 L 847.5,565 L 785,565" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1060.0,335 L 1060.0,445.0 L 1335.0,445.0 L 1335.0,555" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 465.0,665 L 465.0,692.5 L 465.0,692.5 L 465.0,720" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1335.0,665 L 1335.0,692.5 L 1335.0,692.5 L 1335.0,720" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1300,285 L 1270,390 L 820,390 L 820,610 L 785,610" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M 1475,335 L 1700,390 L 1700,500 L 1335,500 L 1335,555" fill="none" stroke="#536477" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="130" y="235" width="300" height="100" rx="14" fill="#F1ECFA" stroke="#7253A3" stroke-width="2.5"/>
+<path d="M 156.00,273.33 L 165.33,276.83 L 165.33,283.83 L 163.00,289.67 L 159.50,293.17 L 156.00,295.50 L 152.50,293.17 L 149.00,289.67 L 146.67,283.83 L 146.67,276.83 L 156.00,273.33" fill="none" stroke="#7253A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 151.33,285.00 L 154.83,288.50 L 160.67,281.50" fill="none" stroke="#7253A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="290.0" y="287.0" class="node">Authentication state</text>
+<text x="290.0" y="322" class="sub">session • organization context</text>
+<rect x="520" y="235" width="300" height="100" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<path d="M 536.67,285.00 L 544.83,285.00" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 547.17,285.00 L 555.33,285.00" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 546.00,275.67 L 546.00,282.67" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 546.00,287.33 L 546.00,294.33" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 535.50,281.50 L 535.50,288.50 L 537.83,290.83 L 541.33,290.83 L 543.67,288.50 L 543.67,281.50 L 541.33,279.17 L 537.83,279.17 L 535.50,281.50" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 548.33,274.50 L 555.33,274.50 L 555.33,281.50 L 548.33,281.50 L 548.33,274.50" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 548.33,288.50 L 555.33,288.50 L 555.33,295.50 L 548.33,295.50 L 548.33,288.50" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="680.0" y="292.0" class="node" font-size="14px">Router + route guards</text>
+<rect x="910" y="235" width="300" height="100" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<path d="M 926.67,285.00 L 934.83,285.00" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 937.17,285.00 L 945.33,285.00" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 936.00,275.67 L 936.00,282.67" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 936.00,287.33 L 936.00,294.33" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 925.50,281.50 L 925.50,288.50 L 927.83,290.83 L 931.33,290.83 L 933.67,288.50 L 933.67,281.50 L 931.33,279.17 L 927.83,279.17 L 925.50,281.50" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 938.33,274.50 L 945.33,274.50 L 945.33,281.50 L 938.33,281.50 L 938.33,274.50" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 938.33,288.50 L 945.33,288.50 L 945.33,295.50 L 938.33,295.50 L 938.33,288.50" fill="none" stroke="#285A9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1070.0" y="287.0" class="node">Typed API client</text>
+<text x="1070.0" y="322" class="sub">versioned REST</text>
+<rect x="1300" y="235" width="350" height="100" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<path d="M 1315.50,275.67 L 1336.50,275.67 L 1336.50,290.83 L 1315.50,290.83 L 1315.50,275.67" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1326.00,290.83 L 1326.00,295.50" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1321.33,295.50 L 1330.67,295.50" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1485.0" y="287.0" class="node">Shared accessible UI</text>
+<text x="1485.0" y="322" class="sub" font-size="11px">forms • upload • status • errors</text>
+<rect x="145" y="555" width="640" height="110" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<path d="M 171.00,599.50 L 174.50,600.67 L 175.67,604.17 L 174.50,607.67 L 171.00,608.83 L 167.50,607.67 L 166.33,604.17 L 167.50,600.67 L 171.00,599.50" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 161.67,620.50 L 161.67,617.00 L 164.00,613.50 L 167.50,611.17 L 174.50,611.17 L 178.00,613.50 L 180.33,617.00 L 180.33,620.50 L 161.67,620.50" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="475.0" y="612.0" class="node" font-size="14px">Candidate dashboard + profile</text>
+<text x="475.0" y="652" class="sub" font-size="11px">CV / project management • job discovery</text>
+<rect x="145" y="720" width="640" height="110" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<path d="M 165.17,763.33 L 176.83,763.33 L 178.00,764.50 L 178.00,785.50 L 164.00,785.50 L 164.00,764.50 L 165.17,763.33" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 168.67,782.00 L 173.33,782.00" fill="none" stroke="#24786B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="475.0" y="777.0" class="node" font-size="14px">Applications + private drafts</text>
+<text x="475.0" y="817" class="sub" font-size="11px">own assessment result • challenge</text>
+<rect x="1015" y="555" width="640" height="110" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<path d="M 1041.00,599.50 L 1044.50,600.67 L 1045.67,604.17 L 1044.50,607.67 L 1041.00,608.83 L 1037.50,607.67 L 1036.33,604.17 L 1037.50,600.67 L 1041.00,599.50" fill="none" stroke="#B8671D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1031.67,620.50 L 1031.67,617.00 L 1034.00,613.50 L 1037.50,611.17 L 1044.50,611.17 L 1048.00,613.50 L 1050.33,617.00 L 1050.33,620.50 L 1031.67,620.50" fill="none" stroke="#B8671D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1345.0" y="612.0" class="node" font-size="14px">Recruiter dashboard + vacancy</text>
+<text x="1345.0" y="652" class="sub">organization • JD management</text>
+<rect x="1015" y="720" width="640" height="110" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<path d="M 1034.00,763.33 L 1043.33,763.33 L 1049.17,769.17 L 1049.17,786.67 L 1032.83,786.67 L 1032.83,764.50 L 1034.00,763.33" fill="none" stroke="#B8671D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1043.33,763.33 L 1043.33,769.17 L 1049.17,769.17" fill="none" stroke="#B8671D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1036.33,775.00 L 1045.67,775.00" fill="none" stroke="#B8671D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1036.33,779.67 L 1045.67,779.67" fill="none" stroke="#B8671D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1345.0" y="777.0" class="node" font-size="14px">Authorized application review</text>
+<text x="1345.0" y="817" class="sub" font-size="11px">recruiter assessment projection</text>
+<text x="85" y="189" class="group" fill="#285A9F">Single deployed frontend application — shared platform</text>
+<text x="85" y="499" class="group" fill="#24786B">Candidate experience — separate route shell</text>
+<text x="955" y="499" class="group" fill="#B8671D">Recruiter / organization route shell</text>
+<text x="90" y="915" class="note" fill="#34485B" text-anchor="start"><tspan x="90" dy="0">Role-aware navigation/guards are UX only. Server-side authorization controls every route request and each result projection; candidate and recruiter payloads stay separate.</tspan></text>
+<rect x="56" y="1002" width="15" height="13" rx="3" fill="#285A9F"/><text x="78" y="1014" class="small">Core/data</text>
+<rect x="205" y="1002" width="15" height="13" rx="3" fill="#24786B"/><text x="227" y="1014" class="small">Candidate/org</text>
+<rect x="395" y="1002" width="15" height="13" rx="3" fill="#7253A3"/><text x="417" y="1014" class="small">Identity/assessment</text>
+<rect x="650" y="1002" width="15" height="13" rx="3" fill="#B8671D"/><text x="672" y="1014" class="small">Recruitment/files</text>
+<rect x="880" y="1002" width="15" height="13" rx="3" fill="#AE3945"/><text x="902" y="1014" class="small">Unresolved / approval gate</text>
+<rect x="1190" y="1002" width="15" height="13" rx="3" fill="#627180"/><text x="1212" y="1014" class="small">Operations/history</text>
+<line x1="54" y1="1035" x2="1746" y2="1035" stroke="#D6DEE7"/><text x="56" y="1068" class="small" fill="#627180">PROPOSED DESIGN • review gates remain open</text>
+<text x="1740" y="1068" class="small" text-anchor="end" fill="#627180">HireFit • Proposed • source/render pair</text></svg>

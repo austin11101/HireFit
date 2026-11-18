@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2700" height="1700" viewBox="0 0 2700 1700" role="img" aria-label="D06 — Proposed Physical Schema Relationship Map">
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#536477"/></marker></defs>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#203348} .title{font-size:32px;font-weight:700} .subtitle{font-size:17px;fill:#526477} .group{font-size:18px;font-weight:700} .node{font-size:17px;font-weight:650;text-anchor:middle} .sub{font-size:13px;fill:#536477;text-anchor:middle} .edge{font-size:13px;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round} .note{font-size:16px} .small{font-size:13px} .legend{font-size:14px;font-weight:600}</style>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="54" y="56" class="title">D06 — Proposed Physical Schema Relationship Map</text><text x="56" y="87" class="subtitle">All 46 HF-DB-002 v1.5 tables • groups reflect the working inventory • not an authoritative ERD</text>
+<rect x="55" y="145" width="610" height="289" rx="22" fill="#F1ECFA" fill-opacity="0.42" stroke="#7253A3" stroke-width="2"/>
+<rect x="55" y="505" width="610" height="289" rx="22" fill="#E5F5F2" fill-opacity="0.42" stroke="#24786B" stroke-width="2"/>
+<rect x="55" y="865" width="610" height="212" rx="22" fill="#FFF1E4" fill-opacity="0.42" stroke="#B8671D" stroke-width="2"/>
+<rect x="55" y="1115" width="610" height="135" rx="22" fill="#FFF1E4" fill-opacity="0.42" stroke="#B8671D" stroke-width="2"/>
+<rect x="715" y="145" width="610" height="289" rx="22" fill="#FFF1E4" fill-opacity="0.42" stroke="#B8671D" stroke-width="2"/>
+<rect x="715" y="505" width="610" height="212" rx="22" fill="#FFF1E4" fill-opacity="0.42" stroke="#B8671D" stroke-width="2"/>
+<rect x="715" y="715" width="610" height="212" rx="22" fill="#FFF1E4" fill-opacity="0.42" stroke="#B8671D" stroke-width="2"/>
+<rect x="1375" y="145" width="610" height="135" rx="22" fill="#EAF2FF" fill-opacity="0.42" stroke="#285A9F" stroke-width="2"/>
+<rect x="1375" y="305" width="610" height="135" rx="22" fill="#E5F5F2" fill-opacity="0.42" stroke="#24786B" stroke-width="2"/>
+<rect x="1375" y="455" width="610" height="289" rx="22" fill="#F1ECFA" fill-opacity="0.42" stroke="#7253A3" stroke-width="2"/>
+<rect x="1375" y="765" width="610" height="135" rx="22" fill="#F1ECFA" fill-opacity="0.42" stroke="#7253A3" stroke-width="2"/>
+<rect x="2035" y="145" width="610" height="212" rx="22" fill="#F1F4F7" fill-opacity="0.42" stroke="#627180" stroke-width="2"/>
+<rect x="2035" y="355" width="610" height="212" rx="22" fill="#F1F4F7" fill-opacity="0.42" stroke="#627180" stroke-width="2"/>
+<rect x="55" y="1315" width="2590" height="205" rx="22" fill="#FCEBED" fill-opacity="0.42" stroke="#AE3945" stroke-width="2" stroke-dasharray="10 8"/>
+<rect x="67" y="203" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="209.5" y="237.5" class="node">users</text>
+<text x="209.5" y="255" class="sub">see HF-DB-002 v1.5</text>
+<rect x="368" y="203" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="510.5" y="237.5" class="node">sessions</text>
+<text x="510.5" y="255" class="sub">user_id → users</text>
+<rect x="67" y="280" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="209.5" y="314.5" class="node" font-size="14px">password_reset_tokens</text>
+<text x="209.5" y="332" class="sub">see HF-DB-002 v1.5</text>
+<rect x="368" y="280" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="510.5" y="314.5" class="node" font-size="14px">email_verification_tokens</text>
+<text x="510.5" y="332" class="sub">user_id → users</text>
+<rect x="67" y="357" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="209.5" y="391.5" class="node">user_mfa_methods</text>
+<text x="209.5" y="409" class="sub">user_id → users</text>
+<rect x="368" y="357" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="510.5" y="391.5" class="node">user_recovery_codes</text>
+<text x="510.5" y="409" class="sub">user_id → users</text>
+<rect x="67" y="563" width="285" height="65" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<text x="209.5" y="597.5" class="node">candidate_profiles</text>
+<text x="209.5" y="615" class="sub">user_id → users</text>
+<rect x="368" y="563" width="285" height="65" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<text x="510.5" y="597.5" class="node">cv_skills</text>
+<text x="510.5" y="615" class="sub">CV-version provenance</text>
+<rect x="67" y="640" width="285" height="65" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<text x="209.5" y="674.5" class="node" font-size="14px">cv_employment_history</text>
+<text x="209.5" y="692" class="sub">CV-version provenance</text>
+<rect x="368" y="640" width="285" height="65" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<text x="510.5" y="674.5" class="node">cv_education_history</text>
+<text x="510.5" y="692" class="sub">CV-version provenance</text>
+<rect x="67" y="717" width="285" height="65" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<text x="209.5" y="751.5" class="node">candidate_projects</text>
+<text x="209.5" y="769" class="sub">CV version + source evidence</text>
+<rect x="368" y="717" width="285" height="65" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<text x="510.5" y="751.5" class="node">project_types</text>
+<text x="510.5" y="769" class="sub">optional parent type</text>
+<rect x="67" y="923" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="209.5" y="957.5" class="node">cvs</text>
+<text x="209.5" y="975" class="sub">candidate_profiles</text>
+<rect x="368" y="923" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="510.5" y="957.5" class="node">cv_versions</text>
+<text x="510.5" y="975" class="sub">cvs</text>
+<rect x="67" y="1000" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="209.5" y="1034.5" class="node">cv_extractions</text>
+<text x="209.5" y="1052" class="sub">cv_versions</text>
+<rect x="368" y="1000" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="510.5" y="1034.5" class="node">cv_evidence</text>
+<text x="510.5" y="1052" class="sub">cv_extractions + CV version</text>
+<rect x="67" y="1173" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="209.5" y="1207.5" class="node">technologies</text>
+<text x="209.5" y="1225" class="sub">see HF-DB-002 v1.5</text>
+<rect x="368" y="1173" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="510.5" y="1207.5" class="node" font-size="14px">candidate_project_technologies</text>
+<text x="510.5" y="1225" class="sub" font-size="11px">candidate_projects + technologies</text>
+<rect x="727" y="203" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="869.5" y="237.5" class="node">organisations</text>
+<text x="869.5" y="255" class="sub">see HF-DB-002 v1.5</text>
+<rect x="1028" y="203" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="1170.5" y="237.5" class="node">permissions</text>
+<text x="1170.5" y="255" class="sub">see HF-DB-002 v1.5</text>
+<rect x="727" y="280" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="869.5" y="314.5" class="node">organisation_roles</text>
+<text x="869.5" y="332" class="sub">organisations</text>
+<rect x="1028" y="280" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="1170.5" y="314.5" class="node">role_permissions</text>
+<text x="1170.5" y="332" class="sub" font-size="11px">organisation_roles + permissions</text>
+<rect x="727" y="357" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="869.5" y="391.5" class="node" font-size="14px">organisation_memberships</text>
+<text x="869.5" y="409" class="sub">organisations + users + role</text>
+<rect x="1028" y="357" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="1170.5" y="391.5" class="node" font-size="14px">organisation_invitations</text>
+<text x="1170.5" y="409" class="sub">organisation + inviter/invitee</text>
+<rect x="727" y="563" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="869.5" y="597.5" class="node" font-size="14px">saved_job_descriptions</text>
+<text x="869.5" y="615" class="sub">see HF-DB-002 v1.5</text>
+<rect x="1028" y="563" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="1170.5" y="597.5" class="node" font-size="14px">job_description_versions</text>
+<text x="1170.5" y="615" class="sub">saved_job_descriptions</text>
+<rect x="727" y="640" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="869.5" y="674.5" class="node" font-size="14px">job_description_requirements</text>
+<text x="869.5" y="692" class="sub">JD version + project type?</text>
+<rect x="727" y="773" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="869.5" y="807.5" class="node">vacancies</text>
+<text x="869.5" y="825" class="sub">organisations + creator</text>
+<rect x="1028" y="773" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="1170.5" y="807.5" class="node">vacancy_versions</text>
+<text x="1170.5" y="825" class="sub">vacancies</text>
+<rect x="727" y="850" width="285" height="65" rx="14" fill="#FFF1E4" stroke="#B8671D" stroke-width="2.5"/>
+<text x="869.5" y="884.5" class="node">vacancy_requirements</text>
+<text x="869.5" y="902" class="sub">vacancy version + type?</text>
+<rect x="1387" y="203" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="1529.5" y="237.5" class="node">applications</text>
+<text x="1529.5" y="255" class="sub">candidate + org + vacancy</text>
+<rect x="1688" y="203" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="1830.5" y="237.5" class="node" font-size="14px">application_status_history</text>
+<text x="1830.5" y="255" class="sub">applications + actor</text>
+<rect x="1387" y="363" width="285" height="65" rx="14" fill="#E5F5F2" stroke="#24786B" stroke-width="2.5"/>
+<text x="1529.5" y="397.5" class="node" font-size="14px">candidate_sharing_grants</text>
+<text x="1529.5" y="415" class="sub" font-size="11px">candidate + CV version + recipient</text>
+<rect x="1387" y="513" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="1529.5" y="547.5" class="node">assessments</text>
+<text x="1529.5" y="565" class="sub">candidate + versioned context</text>
+<rect x="1688" y="513" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="1830.5" y="547.5" class="node" font-size="14px">assessment_requirements</text>
+<text x="1830.5" y="565" class="sub">assessments</text>
+<rect x="1387" y="590" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="1529.5" y="624.5" class="node">assessment_evidence</text>
+<text x="1529.5" y="642" class="sub">requirement + CV evidence</text>
+<rect x="1688" y="590" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="1830.5" y="624.5" class="node">project_evaluations</text>
+<text x="1830.5" y="642" class="sub">assessment + project/evidence</text>
+<rect x="1387" y="667" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="1529.5" y="701.5" class="node">assessment_results</text>
+<text x="1529.5" y="719" class="sub">assessments + scoring version</text>
+<rect x="1387" y="823" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="1529.5" y="857.5" class="node" font-size="14px">scoring_configurations</text>
+<text x="1529.5" y="875" class="sub">see HF-DB-002 v1.5</text>
+<rect x="1688" y="823" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="1830.5" y="857.5" class="node" font-size="14px">scoring_configuration_versions</text>
+<text x="1830.5" y="875" class="sub">scoring_configurations</text>
+<rect x="2047" y="203" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="2189.5" y="237.5" class="node">privacy_requests</text>
+<text x="2189.5" y="255" class="sub">users</text>
+<rect x="2348" y="203" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="2490.5" y="237.5" class="node" font-size="14px">processing_activity_records</text>
+<text x="2490.5" y="255" class="sub">scope-specific refs</text>
+<rect x="2047" y="280" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="2189.5" y="314.5" class="node">retention_records</text>
+<text x="2189.5" y="332" class="sub">retention target (draft)</text>
+<rect x="2047" y="413" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="2189.5" y="447.5" class="node">ai_processing_jobs</text>
+<text x="2189.5" y="465" class="sub">job/resource context</text>
+<rect x="2348" y="413" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="2490.5" y="447.5" class="node">notifications</text>
+<text x="2490.5" y="465" class="sub">users + optional resource</text>
+<rect x="2047" y="490" width="285" height="65" rx="14" fill="#EAF2FF" stroke="#285A9F" stroke-width="2.5"/>
+<text x="2189.5" y="524.5" class="node">audit_logs</text>
+<text x="2189.5" y="542" class="sub">actor + optional target</text>
+<text x="75" y="179" class="group" fill="#7253A3">Identity &amp; authentication</text>
+<text x="75" y="539" class="group" fill="#24786B">Candidate profile &amp; experience</text>
+<text x="75" y="899" class="group" fill="#B8671D">CV management &amp; evidence</text>
+<text x="75" y="1149" class="group" fill="#B8671D">Project technology catalogue</text>
+<text x="735" y="179" class="group" fill="#B8671D">Organisation &amp; permissions</text>
+<text x="735" y="539" class="group" fill="#B8671D">Saved job descriptions</text>
+<text x="735" y="749" class="group" fill="#B8671D">Vacancies</text>
+<text x="1395" y="179" class="group" fill="#285A9F">Applications</text>
+<text x="1395" y="339" class="group" fill="#24786B">Candidate sharing</text>
+<text x="1395" y="489" class="group" fill="#7253A3">Assessments &amp; matching</text>
+<text x="1395" y="799" class="group" fill="#7253A3">Scoring configuration</text>
+<text x="2055" y="179" class="group" fill="#627180">Privacy &amp; compliance</text>
+<text x="2055" y="389" class="group" fill="#627180">Operational infrastructure</text>
+<text x="75" y="1349" class="group" fill="#AE3945">Relationship and decision notes</text>
+<text x="80" y="1365" class="small" fill="#34485B" text-anchor="start"><tspan x="80" dy="0">Core paths: users → candidate_profiles → cvs → cv_versions → cv_extractions / cv_evidence; cv_versions → cv_skills / cv_employment_history / cv_education_history / candidate_projects.</tspan></text>
+<text x="80" y="1395" class="small" fill="#34485B" text-anchor="start"><tspan x="80" dy="0">Other joins: candidate_projects ↔ technologies through candidate_project_technologies; organisations → memberships / vacancies; role ↔ permission through role_permissions; JD and vacancy versions → requirements.</tspan></text>
+<text x="80" y="1425" class="small" fill="#34485B" text-anchor="start"><tspan x="80" dy="0">Recruitment: candidate_profiles + vacancies → applications → application_status_history. Assessments → requirements → evidence; assessments → project_evaluations; assessments → one result; scoring versions → assessments.</tspan></text>
+<text x="80" y="1455" class="small" fill="#34485B" text-anchor="start"><tspan x="80" dy="0">Conditional: project → multiple evidence rows with candidate/CV-version provenance is approved, but its physical association is unresolved. No 47th table is included. Dashed red boundary marks this unresolved association only.</tspan></text>
+<text x="80" y="1485" class="small" fill="#34485B" text-anchor="start"><tspan x="80" dy="0">46-table inventory matches HF-DB-002 v1.5 §5; semantics follow §31 and HF-DB-MAP-001 v2.0. CV optional at submission; assessment requires validated CV. Other persistence choices remain open. Not an approved ERD.</tspan></text>
+<rect x="56" y="1602" width="15" height="13" rx="3" fill="#285A9F"/><text x="78" y="1614" class="small">Core/data</text>
+<rect x="205" y="1602" width="15" height="13" rx="3" fill="#24786B"/><text x="227" y="1614" class="small">Candidate/org</text>
+<rect x="395" y="1602" width="15" height="13" rx="3" fill="#7253A3"/><text x="417" y="1614" class="small">Identity/assessment</text>
+<rect x="650" y="1602" width="15" height="13" rx="3" fill="#B8671D"/><text x="672" y="1614" class="small">Recruitment/files</text>
+<rect x="880" y="1602" width="15" height="13" rx="3" fill="#AE3945"/><text x="902" y="1614" class="small">Unresolved / approval gate</text>
+<rect x="1190" y="1602" width="15" height="13" rx="3" fill="#627180"/><text x="1212" y="1614" class="small">Operations/history</text>
+<line x1="54" y1="1635" x2="2646" y2="1635" stroke="#D6DEE7"/><text x="56" y="1668" class="small" fill="#627180">PROPOSED DESIGN • review gates remain open</text>
+<text x="2640" y="1668" class="small" text-anchor="end" fill="#627180">HireFit • Proposed • source/render pair</text></svg>

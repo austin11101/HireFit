@@ -4,9 +4,10 @@
 |---|---|
 | Project | HireFit |
 | Document ID | HF-DB-001 |
-| Version | 2.0 |
-| Status | Revised Design Draft — Dual-Sided MVP |
-| Date | 9 November 2026 |
+| Version | 2.4 |
+| Status | Requirements-Aligned Logical Working Draft — Phase 7B TL Follow-up Approved; Review of Later Amendments, Security/Privacy and QA Pending |
+| Date | 18 November 2026 |
+| Authoritative Requirements | HF-SRS-001 v2.1 and HF-US-001 v2.2, Product Owner approved 18 November 2026 |
 | Product | HireFit — AI-Powered CV, Job and Candidate Matching Platform |
 | Database | PostgreSQL 18 |
 | Backend | Laravel 13 / PHP 8.5 |
@@ -880,30 +881,32 @@ Represents a candidate's application to a vacancy.
 | created_at | TIMESTAMPTZ | Not null |
 | updated_at | TIMESTAMPTZ | Not null |
 
-Application statuses:
+> **PO-PACK-02 policy (18 November 2026):** CV submission is optional at application submission. An application without a supplied CV may be retained and must be identifiable as awaiting CV evidence; it is not eligible for assessment. Before recruiter application assessment, a CV must be supplied and validated. The exact CV/version used by an assessment is retained as provenance and is not silently changed by a later upload. Nullable application CV fields and their all-null/all-present integrity rule are a technical design requiring Technical Lead validation; this policy does not approve a constraint implementation.
+
+Application statuses (canonical conceptual values; physical enforcement remains subject to Technical Lead validation):
 
 - `submitted`
 - `under_review`
 - `shortlisted`
-- `interview`
 - `offered`
+- `accepted`
+- `declined`
 - `rejected`
 - `withdrawn`
-- `closed`
+- `cancelled`
+- `offer_expired`
+
+`accepted` is the candidate's response to an offer. `hired`, if used, is a distinct downstream employment outcome and is not an application status by default. Legacy `interview`, `closed` and `hired` values require explicit mapping; no equivalence is inferred.
 
 The organisation ID must correspond to the organisation that owns the vacancy.
 
 This relationship must be enforced through application logic and, where practical, composite foreign keys.
 
-The candidate's submitted CV version must belong to the candidate who owns the application.
+When an application includes a submitted CV, that CV version must belong to the candidate who owns the application.
 
-The application must preserve the vacancy version and CV version used at submission.
+The application must preserve the vacancy version and, when provided, the CV version used at submission.
 
-A unique constraint should prevent accidental duplicate applications for the same candidate and vacancy:
-
-`UNIQUE(vacancy_id, candidate_user_id)`
-
-Any future resubmission workflow must explicitly define how this constraint is handled.
+At most one active application may exist per candidate profile and vacancy. Active states are `submitted`, `under_review`, `shortlisted` and `offered` while awaiting candidate response. Withdrawal-based reapplication and exceptional reconsideration create new application IDs under approved rules. The exact physical unique index/constraint and transaction mechanism remain subject to Technical Lead validation; an unconditional unique constraint across all history must not defeat approved reapplication.
 
 ## 11.2 `application_documents`
 
@@ -1786,12 +1789,12 @@ The following decisions must be resolved before or during implementation.
 | Candidate discoverability | Private by default; applications are the primary access mechanism | Proposed |
 | Individual employer accounts | Use an organisation workspace for employer activity | Open |
 | Recruitment agency model | Organisation type supports recruitment agencies; advanced client management deferred | Proposed |
-| Recruiter assignment to vacancies | Organisation-level access initially; finer vacancy assignment may follow | Open |
-| Candidate application withdrawal | Support withdrawal with appropriate retention handling | Proposed |
-| Duplicate applications | Prevent accidental duplicate applications per vacancy | Proposed |
-| Candidate profile sharing | Explicit authorisation and auditability | Proposed |
+| Recruiter assignment to vacancies | Organisation-level membership and permissions for MVP; vacancy assignment deferred | Product Owner Approved (DB2-OD-017); permission mechanics require validation |
+| Candidate application withdrawal | Terminal candidate withdrawal from approved active states; immediate ordinary recruiter-access revocation; restricted retention remains policy-controlled | Product Owner Approved (DB2-OD-002/-009); Security/Privacy review pending |
+| Duplicate applications | At most one active application per candidate profile/vacancy; approved reapplication creates new application IDs | Product Owner Approved (DB2-OD-002/DB3-OD-007); physical enforcement and idempotency require validation |
+| Candidate profile sharing | General-purpose outside-application sharing deferred from MVP; application access is separate | Product Owner Approved (DB2-OD-011); future enablement review required |
 | CV storage | Reuse private CV version references where possible | Proposed |
-| Project evidence editing | User corrections must be reflected in versioned candidate information | Open |
+| Project evidence editing | Preserve current provenance and assessment snapshots; no immutable edit-history table absent a defined dispute-reconstruction need | Product Owner Approved (DB2-OD-019); technical correction workflow remains |
 | Project similarity | Evidence-based similarity thresholds require validation | Open |
 | Semantic search | Evaluate PostgreSQL with `pgvector` before selecting an external vector service | Open |
 | Subscription billing | Design for future subscription support; billing excluded from MVP | Future |
@@ -1857,17 +1860,108 @@ Retention obligations and legitimate legal requirements must be considered befor
 
 ---
 
+## 27. Logical-to-Physical Mapping (HF-DB-002 v1.5)
+
+HF-DB-001 remains the logical design. Physical column names, PostgreSQL types, constraints and indexes are specified only in `docs/HF-DB-002 — Physical PostgreSQL Database Schema v1.5.md` (requirements-aligned physical working draft; not final approved). This mapping clarifies names and cardinalities without converting logical entities into a second physical schema. Mappings are conceptual; physical definitions remain subject to Technical Lead validation and Security/Privacy review.
+
+| Logical concept in HF-DB-001 | Physical representation in HF-DB-002 v1.5 | Mapping and retained meaning |
+|---|---|---|
+| `users` | `users` | One shared account identity; candidate profile and recruiter memberships are separate capabilities. |
+| `user_profiles` | `candidate_profiles` | Same candidate-profile concept; physical name differs. |
+| `organisations` | `organisations` | One tenant entity; the duplicated organisation heading in §10.3 is a repeated discussion, not another entity. |
+| `organisation_memberships` | `organisation_memberships` | Tenant membership; active membership and same-organisation role integrity are required. |
+| `organisation_invitations` | `organisation_invitations` | Tenant-scoped invitations. |
+| `cv_documents` | `cvs` | Candidate-owned CV identity; one CV has multiple immutable `cv_versions`. |
+| `cv_versions` | `cv_versions` | Versioned source document used for evidence and assessment snapshots. |
+| `candidate_skills` | `cv_skills` | CV-version evidence-bearing skill records; do not imply a global catalogue. |
+| `candidate_experience` | `cv_employment_history` | Employment records tied to source/version provenance. |
+| `candidate_education` | `cv_education_history` | Education records tied to source/version provenance. |
+| `project_types` | `project_types` | Reference taxonomy used by candidate projects and assessment requirements. Taxonomy governance remains open. |
+| `candidate_projects` | `candidate_projects` | Project evidence retains candidate/CV-version context and direct/related evaluation meaning. Name/description are nullable by approved decision DB2-OD-031; workflow validation and assessment eligibility are separate. |
+| `technologies` | `technologies` | Project technology catalogue; distinct from any candidate skill catalogue decision. |
+| `project_technologies` | `candidate_project_technologies` | Many-to-many project/technology relationship; physical table name is the approved name. |
+| `project_evidence` | `cv_evidence` plus unresolved project/evidence association | Logical cardinality is approved as multiple evidence records per project, retaining candidate and CV-version ownership (DB2-OD-030). The v1.5 working physical draft's single source pointer is insufficient by itself; exact physical association and inventory effect remain conditional pending Technical Lead validation. |
+| `job_descriptions` | `saved_job_descriptions` | Saved JD identity; candidate self-assessment permits owned or explicitly authorized shared descriptions under DB2-OD-020. Existing authorization path must be investigated; no new physical relation is selected. |
+| `job_description_versions` | `job_description_versions` | Immutable source versions. |
+| `job_requirements` | `job_description_requirements` | Normalized JD requirements belong to an exact version. |
+| `vacancies` | `vacancies` | Organisation-owned vacancy identity. |
+| `vacancy_versions` | `vacancy_versions` | Immutable vacancy snapshots and their requirements. |
+| `vacancy_requirements` | `vacancy_requirements` | Normalized requirements owned by an exact vacancy version. |
+| `applications` | `applications` | Application binds candidate, organisation, vacancy and exact vacancy-version snapshot; CV identity/version is bound when supplied. CV is optional at submission; no-CV applications await evidence and are not assessment-eligible (PO-PACK-02). |
+| `application_documents` | Application snapshot references to `cvs`/`cv_versions` | No separate physical table; preserve exact submitted document identity without implying a general document collection. |
+| `candidate_sharing_authorisations` | `candidate_sharing_grants` | Scoped, revocable grant; application access remains a separate authorization basis. |
+| `candidate_visibility_settings` | Candidate profile visibility attributes, where semantics match | Column-level concept only; visibility policy is not a separate physical entity. Confirm exact semantics before relying on it. |
+| `application_status_history` | `application_status_history` | Append-only status history associated with an application. |
+| `application_notes` | No physical table in the 46-table working inventory | Recruiter notes are excluded from MVP under DB2-OD-025; do not infer or add a physical entity. |
+| `scoring_configurations` | `scoring_configurations` + `scoring_configuration_versions` | One configuration has immutable versions; each assessment must retain the exact version used. |
+| `ai_processing_logs` | `ai_processing_jobs` | Processing lifecycle metadata, not unrestricted prompt/content logging. |
+| `audit_events` | `audit_logs` | Security/sensitive-operation history with restricted runtime mutation. |
+| `privacy_requests` | `privacy_requests` | Privacy request workflow entity. |
+| Processing activity governance | `processing_activity_records` | Physical governance record; no direct HF-DB-001 entity heading. Preserve that it does not itself prove lawful processing. |
+| Retention action tracking | `retention_records` | Physical operational record with polymorphic reference limitation; retention rules/periods remain external decisions. |
+| Notifications | `notifications` | Physical user notification record; no direct HF-DB-001 entity heading. |
+| Authentication support | `sessions`, `password_reset_tokens`, `email_verification_tokens`, `user_mfa_methods`, `user_recovery_codes` | Supporting physical entities; authentication policy remains governed by HF-SEC-001/API and open decisions. |
+
+No one-to-one mapping is asserted for concepts marked composite, column-level, deferred or open. The mapping does not authorize new physical tables or settle product decisions.
+
 **Document Control**
 
 | Field | Value |
 |---|---|
 | Document | Database Design Specification |
 | Document ID | HF-DB-001 |
-| Version | 2.0 |
-| Status | Revised Design Draft — Dual-Sided MVP |
+| Version | 2.4 |
+| Status | Requirements-Aligned Logical Working Draft — Technical Lead Follow-up, Security/Privacy Review and QA Pending |
 | Owner | HireFit Product Owner |
 | Database | PostgreSQL 18 |
 | Backend | Laravel 13 / PHP 8.5 |
+| Related Physical Schema | HF-DB-002 v1.5 — Requirements-Aligned Physical Working Draft; not approved |
 | Next Review | Before database migration implementation |
 
-**Document End**
+**End of inherited HF-DB-001 v2.1 body; subsequent controlled addenda follow.**
+
+## 28. Phase 7B controlled reconciliation addendum
+
+**Revision:** v2.2, 16 November 2026. This addendum reconciles the logical requirements with Product Owner decisions recorded in Phases 5A, 5C, 6A and 6B and the approved Phase 7A-R plan. It does not approve physical implementation, ERD, migrations or Security/Privacy controls. Where earlier wording conflicts with this addendum, this addendum states the governing logical requirement; unresolved physical choices remain open.
+
+### 28.1 Application lifecycle and submission
+
+The approved application states and transitions are defined in the Phase 6A/6B Product Owner records. Active applications are `SUBMITTED`, `UNDER_REVIEW`, `SHORTLISTED` and `OFFERED` while awaiting candidate response. At most one active application may exist for a candidate profile and vacancy. `WITHDRAWN`, `REJECTED`, `ACCEPTED`, `DECLINED`, `CANCELLED` and `OFFER_EXPIRED` are terminal; no ordinary transition out is permitted. `ACCEPTED` means the candidate accepted an offer. `HIRED`, if used, is a separate downstream recruitment/employment outcome, not a synonym or automatic application transition. Legacy `INTERVIEW`, `CLOSED` and `HIRED` values require explicit migration/API mapping; no equivalence is inferred.
+
+Approved ordinary edges are `SUBMITTED → UNDER_REVIEW`; `UNDER_REVIEW → SHORTLISTED` or `REJECTED`; `SHORTLISTED → UNDER_REVIEW` (reason recorded), `OFFERED` or `REJECTED`; and `OFFERED → ACCEPTED`, `DECLINED`, `REJECTED` or `OFFER_EXPIRED`. Candidate withdrawal is separately permitted from the four active states before acceptance. Authorized organization cancellation is separately permitted only from those same four states. No additional edge is implied.
+
+Withdrawal is candidate-initiated and terminal from `SUBMITTED`, `UNDER_REVIEW`, `SHORTLISTED` or `OFFERED` before acceptance, with confirmation, actor/time and organization notice. Organization cancellation is terminal only from those same four source states, by an authorized organization administrator or recruitment manager for an exceptional reason, with actor/time/prior state and appropriate notice. Rejected applications remain terminal. Exceptional reconsideration creates a new linked application ID with reason, authorizer and timestamp; the original remains unchanged, normal vacancy/eligibility checks apply, and original access is not restored. Ordinary post-withdrawal reapplication also creates a new independent ID/history while the vacancy accepts applications. Vacancy reopening does not reactivate historical applications; closure alone does not revoke access to applications still under active review.
+
+An application submission preserves the exact candidate and vacancy/version context and, when supplied, its CV identity/version. CV is optional at submission. An application without CV remains identifiable as awaiting CV evidence and is not assessment-eligible. A recruiter application assessment may begin only after a CV is supplied and validated, and all other assessment prerequisites are met. The exact assessment CV version remains immutable provenance if the candidate later uploads another version. Concurrent submissions must be prevented transactionally. Retries are idempotent and must reauthorize before replaying an existing response. Duplicate historical rows must be profiled and remediated before uniqueness enforcement. These are logical requirements; the unique-index and durable replay mechanisms remain technical design choices.
+
+### 28.2 Persistent drafts
+
+Persistent application drafts are an MVP pre-submission concept separate from submitted applications. They are candidate-private, editable and deletable by the candidate; inaccessible to recruiters; create no recruiter-access or assessment record; do not block valid submission or consume active-application uniqueness. Submission runs normal validation and eligibility checks and creates the immutable submission snapshot. Expiry is configurable; no duration is approved. No physical table or storage structure is selected, and `DRAFT` is not added to the submitted-application status set by implication.
+
+### 28.3 Project information and evidence
+
+Project name and description may be NULL. Application validation depends on workflow; incomplete extracted project records may be retained but are not automatically assessment-eligible. Explicit completeness/evidence rules govern eligibility. Missing values must not be fabricated or treated as proof of absent experience.
+
+A project may have multiple evidence records through a relational association preserving candidate ownership and the relevant CV version. This states the approved logical cardinality only. The exact physical association, key structure, evidence reuse/uniqueness rules and indexes remain subject to Technical Lead validation. The current 46-table physical inventory is unchanged; a 47th table is conditional on a separately approved final design and inventory change.
+
+### 28.4 Assessment, access and feature scope
+
+Candidates may view only the approved controlled summary for their own application assessment, including the approved score/category information, evidence coverage, explanations, missing/uncertain evidence and source/version context. Internal deliberations, other candidates' data and security/investigation signals are excluded. Formal challenges are version-bound and auditable; reviewers may uphold, correct facts or request a new assessment; prior completed versions remain preserved, candidate receives outcome/explanation, and challenge does not automatically change application status. The candidate projection and recruiter representation remain separate; exact API fields await Technical Lead and Security/Privacy review.
+
+One application access-lifecycle policy governs withdrawal, rejection, cancellation and retained records. Withdrawal immediately revokes ordinary recruiter access. On final rejection, ordinary recruiter access to the assessment and supporting evidence ends, including viewing and downloading through recruitment workflows (PO-PACK-01; HF-US-001 v2.1 US-050). Exceptional audit/legal access requires separate authorization and is not ordinary recruiter access. Candidate access to their own permitted summary follows the separate approved policy. Vacancy closure alone does not revoke access to active-review applications. Rejection does not itself delete records or set retention/legal-hold periods; retained records cannot be reused for another recruitment assessment and any authorized access must be purpose-bound and audited. Re-evaluate reads, downloads/issued links, caches/temporary storage and queued work. Security/Privacy review and Technical Lead enforcement validation remain pending.
+
+MVP recruiter notes are excluded (DB2-OD-025); general-purpose outside-application sharing is deferred (DB2-OD-011). Application-scoped recruiter access is separate from candidate sharing grants. Candidate self-assessment is allowed only against an owned or explicitly authorized shared JD (DB2-OD-020); the physical authorization path remains to be investigated and is not presumed to be a CV-sharing grant. Organization-level membership/permissions govern MVP; vacancy assignment is deferred (DB2-OD-017). Organization membership alone does not authorize unrestricted candidate-data access.
+
+### 28.5 Traceability and approval boundary
+
+Product Owner approval, Technical Lead review, Security/Privacy review, specification reconciliation, ERD approval and implementation authorization are separate gates. Approved PO decisions supersede stale “open” PO status text, but technical and Security/Privacy questions remain open. No physical column, table, relationship, index, constraint, status implementation or migration is approved by this logical addendum.
+
+### 28.6 Requirements baseline and schema alignment — v2.4
+
+This logical design is reconciled to Product Owner-approved HF-SRS-001 v2.1 and HF-US-001 v2.2. PO-PACK-01/02 are recorded in the controlled SRS/User Stories revisions dated 17/18 November 2026. The logical requirements include: CV is optional at submission, but a supplied and validated CV is required before recruiter application assessment; exact assessment CV provenance is immutable (PO-PACK-02); organisation creation/initial ownership remains unsettled because SRS FR-082 and US-035 conflict (PO-PACK-07); FR-138 and US-056 conflict on comparison priority/acceptance (PO-PACK-03); ordinary recruiter review and assessment/evidence view/download end after final rejection, with exceptional audit/legal access separately authorized (PO-PACK-01); multiple project evidence records per project and nullable project name/description are approved (DB2-OD-030/-031).
+
+This logical specification does not select nullable application CV key semantics, physical project-evidence association, organisation role/initial membership model, comparison persistence, rejection-access enforcement mechanism, draft/challenge/offer/reconsideration persistence, notification-preference storage or RLS policies. Such choices remain conditional and are tracked in HF-DB-002 v1.5, HF-DB-MAP-001 v2.0 and the Product Owner/technical decision registers. Current logical rules must not be read as physical schema or implementation approval.
+
+**Revision:** HF-DB-001 v2.4, 17 November 2026. Corrected the physical-schema reference to HF-DB-002 v1.5, removed repeated mapping rows, clarified when CV context applies, and recorded approved-source conflicts and conditional implementation boundaries. No approved SRS/User Story content was changed. Technical Lead, Security/Privacy and QA reviews remain pending; ERD and implementation are not approved.
+
+**End of Document — HF-DB-001 v2.4**

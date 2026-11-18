@@ -3,14 +3,19 @@
 | Document Information | Details |
 |---|---|
 | Document ID | HF-DB-003 |
-| Version | 1.0 |
-| Status | Approved by Product Owner — Technical Lead and Security / Privacy Review Pending |
+| Version | 1.4 |
+| Status | Product Owner-Approved Integrity Requirements; Phase 7B TL Follow-up Approved; Review of Later Amendments and Security / Privacy Pending |
+| Authoritative Requirements | HF-SRS-001 v2.1 and HF-US-001 v2.2, Product Owner approved 18 November 2026 |
 | Product | HireFit — AI-Powered CV & Job Matching Platform |
 | Database | PostgreSQL 18 |
-| Related Documents | HF-DB-001, HF-DB-002, HF-ARCH-001, HF-SEC-001, HF-ME-001 |
+| Related Documents | HF-SRS-001 v2.1, HF-US-001 v2.2, HF-DB-001 v2.4, HF-DB-002 v1.5 (physical working draft), HF-DB-004 v1.3, HF-API-001 v2.3, HF-ARCH-001 v2.3, HF-SEC-001, HF-ME-001 |
 | Scope | Dual-sided MVP — Job Seekers and Recruiters |
 
 ---
+
+> **Phase 9A technical clarification — 17 November 2026:** HF-DB-002 v1.5 uses `assessment_type`. Earlier illustrative SQL in this section used the stale placeholder `assessment_context` and an incomplete application context key; those examples have been removed and replaced by the integrity prose in §§7.1–7.2. See the 18 November 2026 PO-PACK-02 amendment below for the subsequently approved CV gate. The proposed model separates an independent `application_id` FK, a non-null composite application/candidate/vacancy/organisation context FK, CV/profile and CV/version ownership FKs, and cross-row validation. PostgreSQL `MATCH SIMPLE` skips a composite reference if any referencing component is NULL, so nullable application CV fields must not be included in the only application-context FK. Constraint and trigger behavior remain subject to concurrency/write-path validation by the Technical Lead. This note does not record approval or provide revised SQL/DDL.
+
+> **PO-PACK-02 status amendment — 18 November 2026:** CV is optional at application submission, but every assessment requires a non-null, supplied and validated CV/version pair. Recruiter assessment is blocked while the application awaits CV evidence. The application CV pair may be populated through an explicit, authorized, audited evidence action; it must not be silently overwritten. A completed assessment's CV/version provenance is immutable. This policy is not a validated constraint or implementation.
 
 ## 1. Purpose
 
@@ -261,7 +266,9 @@ REFERENCES vacancy_versions (id, vacancy_id);
 
 ### 6.3 Submitted CV ownership
 
-HF-DB-002 must be refined to include `submitted_cv_id` in `applications`.
+The current HF-DB-002 v1.5 working draft includes proposed `submitted_cv_id` and `submitted_cv_version_id` references in `applications`. Under PO-PACK-02, both may be NULL while awaiting evidence and may be populated through an explicit, authorized, audited CV-evidence action after validation. A partial pair is invalid; Technical Lead must validate enforcement.
+
+> **PO-PACK-02 policy — 18 November 2026:** CV is optional at submission. An application without supplied CV evidence remains identifiable as awaiting evidence and is not eligible for assessment. Before recruiter assessment, a CV must be supplied and validated; the assessment records the exact CV version. Application CV identity/version columns may both be NULL before supply and must be both present afterwards. Technical Lead must validate the all-or-none check, ownership keys and cross-record equality enforcement.
 
 This enables two linked constraints:
 
@@ -285,15 +292,15 @@ A candidate cannot submit another candidate's CV version through a manipulated r
 
 ### 6.4 Application snapshot immutability
 
-After submission, the following fields must be immutable:
+After submission, the following core context fields must be immutable:
 
 - `candidate_profile_id`
 - `organisation_id`
 - `vacancy_id`
-- `submitted_cv_id`
-- `submitted_cv_version_id`
 - `submitted_vacancy_version_id`
 - `submitted_at`
+
+The submitted CV identity/version pair may be both NULL at creation and populated later only through an explicit, authorized and audited CV-evidence action after the CV is supplied and validated. A one-sided pair is invalid; later uploads must not silently overwrite an association. Assessment CV/version fields are non-null and immutable provenance. Any deliberate replacement/reassessment workflow must preserve prior assessment records and receive Technical Lead design validation.
 
 Application status, withdrawal and other authorised lifecycle changes remain permitted.
 
@@ -301,71 +308,28 @@ If an application must be corrected because of a genuine operational error, the 
 
 ### 6.5 Duplicate application policy
 
-No database-level uniqueness rule for active applications is approved yet.
+The Product Owner has approved at most one active application per candidate profile and vacancy. Active states are SUBMITTED, UNDER_REVIEW, SHORTLISTED and OFFERED while awaiting response. Withdrawal is terminal; reapplication after withdrawal creates a new application ID. Rejected applications remain terminal; exceptional reconsideration creates a new linked ID. Vacancy reopening does not reactivate historical applications.
 
-The following decisions remain open:
-
-- Whether a candidate may submit multiple applications to the same vacancy.
-- Whether withdrawal permits resubmission.
-- Whether an organisation may reopen a previously closed application.
-- Whether duplicate submissions should be blocked or flagged for review.
-
-A unique partial index must not be introduced until these rules are approved.
+The physical uniqueness mechanism is not selected. A partial unique index remains a technical candidate, not an approved constraint. Technical Lead validation must define concurrency with vacancy closure/reopening, idempotent retry/replay, duplicate-data profiling/remediation and the immutable submission snapshot before a constraint or migration is approved.
 
 ## 7. Assessment Integrity
 
 ### 7.1 Assessment context validation
 
-The shared `assessments` table must enforce mutually exclusive assessment contexts.
+The shared `assessments` table uses the `assessment_type` discriminator defined in HF-DB-002 v1.5 §15.1. Its context checks must keep candidate-self and recruiter-application references mutually exclusive. Candidate self-assessment requires the candidate's authorized CV/version and exact JD version. Recruiter assessment requires an application, candidate profile, vacancy version and organisation context. This prose is a proposed integrity requirement, not an executable constraint definition.
 
-Illustrative PostgreSQL constraint:
-
-```sql
-ALTER TABLE assessments
-ADD CONSTRAINT chk_assessment_context
-CHECK (
-    (
-        assessment_context = 'candidate_self'
-        AND job_description_version_id IS NOT NULL
-        AND application_id IS NULL
-        AND vacancy_version_id IS NULL
-    )
-    OR
-    (
-        assessment_context = 'recruiter_application'
-        AND job_description_version_id IS NULL
-        AND application_id IS NOT NULL
-        AND vacancy_version_id IS NOT NULL
-    )
-);
-```
-
-This constraint validates reference combinations. It does not, by itself, prove that the referenced records belong to the same candidate or application.
+A row-local context check only validates which fields are populated; it does not prove that referenced records belong to the same candidate, application, vacancy or organisation. Those guarantees require the independent and composite references described in §7.2.
 
 ### 7.2 Assessment-to-application consistency
 
-For recruiter assessments, the database must ensure that:
+For recruiter assessments, the proposed integrity design separates four guarantees:
 
-- The assessment candidate is the candidate on the application.
-- The assessment CV version is the submitted CV version.
-- The vacancy version is the submitted vacancy version.
-- The organisation is the organisation that owns the application.
+1. **Application existence:** an independent `application_id` reference to the applications primary key, valid regardless of CV nullability.
+2. **Assessment-to-application ownership/context:** a composite reference containing only required, non-NULL `application_id`, candidate profile, vacancy version and organisation, matched to the corresponding immutable application context. The proposed referenced key is `(applications.id, candidate_profile_id, submitted_vacancy_version_id, organisation_id)`; the assessment side is `(application_id, candidate_profile_id, vacancy_version_id, organisation_id)`.
+3. **CV existence and ownership:** CV and version references prove that the CV exists, belongs to the assessment candidate and owns the selected version.
+4. **Assessment-context consistency:** every assessment CV ID/version pair is non-NULL and complete. For recruiter assessments it must equal the application's supplied and validated CV pair; an assessment cannot be created while the application pair is NULL.
 
-The application table should expose an appropriate composite unique key:
-
-```sql
-ALTER TABLE applications
-ADD CONSTRAINT uq_application_assessment_context
-UNIQUE (
-    id,
-    candidate_profile_id,
-    submitted_cv_version_id,
-    submitted_vacancy_version_id,
-    organisation_id
-);
-```
-
-The recruiter assessment context should then reference this relationship through a composite foreign key.
+PostgreSQL's default composite-FK `MATCH SIMPLE` skips a reference check if any referencing component is NULL. Therefore the nullable application CV columns must not be included in the only application-context reference. Pair completeness does not prove cross-record equality. A constraint trigger checking the application snapshot is the recommended approach; its locking/concurrency semantics and every insert/update path require Technical Lead validation. Every assessment has a non-null CV/version pair; recruiter assessment must match the application's supplied and validated CV snapshot. An application may be submitted without a CV but cannot be assessed until evidence is attached and validated. A normalized relationship is an alternative only if it provides these same guarantees without presuming an unapproved table. No SQL/DDL or implementation is specified here.
 
 The assessment schema must include `organisation_id` for recruiter assessments if this composite relationship is used. It must be `NULL` for candidate self-assessments.
 
@@ -802,6 +766,11 @@ The following changes are required before implementation.
 
 These refinements do not change the approved product direction. They make the physical schema more enforceable.
 
+### 17.1 Alignment with HF-DB-002 v1.5
+
+HF-DB-002 v1.5 carries draft definitions corresponding to DB3-001 through DB3-010, including proposed application CV references, composite provenance keys, recruiter assessment organisation context, assessment evidence ownership and proposed transaction-local tenant context. This is a document-level cross-reference only. The Phase 7B Technical Lead follow-up was approved only at its recorded scope; the later SRS alignment and detailed design choices require follow-up validation and do not imply implementation. Security/Privacy review must approve RLS and privilege design and remains pending. Product Owner approval of HF-DB-003 does not approve HF-DB-002 or any RLS policy.
+
+
 ## 18. Implementation and Migration Order
 
 Recommended implementation sequence:
@@ -833,7 +802,7 @@ RLS must be enabled only after the application transaction and connection lifecy
 | DB3-OD-004 | Audit tamper resistance | Restrict runtime access and consider external protected audit retention |
 | DB3-OD-005 | Database partitioning | Defer until volume and query requirements justify it |
 | DB3-OD-006 | Advanced search indexes | Begin with PostgreSQL native indexing and measure before adding complexity |
-| DB3-OD-007 | Application resubmission | Resolve product rules before adding uniqueness constraints |
+| DB3-OD-007 | Application resubmission / active uniqueness | Product Owner lifecycle and one-active-application rules approved; technical uniqueness, concurrency and idempotency mechanism remains open (see §22) |
 
 ## 20. Approval Criteria
 
@@ -853,7 +822,33 @@ HF-DB-003 may be approved when:
 | Role | Name | Decision | Date |
 |---|---|---|---|
 | Product Owner | Austin Baloyi | Approved | 12 November 2026 |
-| Technical Lead | Pending | Pending | Pending |
+| Technical Lead | See HF-DB-Phase-6-Technical-Validation-Summary v1.2 | Review completed and approved at documented review scope | 16 November 2026 |
 | Security / Privacy Reviewer | Pending | Pending | Pending |
 
-**Document status:** Approved by Product Owner — Technical Lead and Security / Privacy Review Pending.
+**Document status:** Product Owner Approved; Technical Lead Review Completed and Approved per Phase 6; Security / Privacy Review Pending.
+
+## 22. Phase 7B controlled reconciliation addendum
+
+**Revision:** v1.2, 16 November 2026. Product Owner decisions are governed by the Phase 4 matrix and Phase 5A/5C/6A/6B records. The Phase 6 Technical Lead review is completed and approved at the scope recorded in HF-DB-Phase-6-Technical-Validation-Summary v1.2; this update does not extend that technical validation or claim implementation testing. Security/Privacy remains pending.
+
+### 22.1 Application lifecycle, uniqueness and snapshots
+
+DB3-OD-007 is closed as a Product Owner policy question: approved active states are `SUBMITTED`, `UNDER_REVIEW`, `SHORTLISTED`, and `OFFERED` while awaiting candidate response; at most one active application per candidate profile/vacancy; withdrawal is terminal and reapplication creates a new ID. Rejected applications remain terminal; exceptional reconsideration creates a new linked ID with authorized person, reason and timestamp. Phase 6B also approves candidate withdrawal from `OFFERED` before acceptance, restricted organization cancellation, explicit offer deadlines/expiry and persistent candidate-private drafts. These PO outcomes supersede the unresolved-policy wording in §§6.5 and 19.
+
+The technical mechanism remains unresolved. A partial unique index is a candidate, not an approved constraint. Any approach must handle concurrent submission and vacancy closure/reopening, idempotent retry/replay with authorization recheck, immutable CV/version and vacancy/version snapshots, and historical duplicate profiling/remediation. Do not select a durable idempotency store or executable status constraint by implication.
+
+### 22.2 Access lifecycle and RLS boundary
+
+Application access is separate from general candidate sharing grants. Withdrawal immediately ends ordinary recruiter access. On final rejection, ordinary recruiter review and access to the application assessment/supporting evidence ends, including view/download through ordinary recruitment workflows (PO-PACK-01; HF-US-001 v2.1 US-050). Exceptional audit/legal access requires separate authorization, not ordinary recruiter access. Candidate access to their own permitted summary remains governed by the separate approved policy. Vacancy closure alone does not revoke access to applications still under active review. Rejection does not set retention/deletion/legal-hold periods. Retained records cannot be reused for another recruitment assessment; any exceptional access must be purpose-bound and audited. Re-evaluate read/download/link/cache/temp-data and queued-job authorization under one lifecycle policy. Technical Lead validation and Security/Privacy review remain pending.
+
+RLS remains defense in depth. Existing warnings about mutable session context and arbitrary SQL remain; runtime identity, privilege inheritance, policy expressions, owner/`FORCE RLS` behavior, pooling and resource-specific access need technical verification. Nothing here asserts deployed RLS. Independent Security/Privacy approval is pending for RLS, roles, revocation, retained access, drafts, assessment disclosure and retention.
+
+### 22.3 Reviewer status and unresolved design
+
+This version corrects the stale Technical Lead status in the document header and sign-off summary only by reference to the Phase 6 record; it does not alter Product Owner scope or the pending Security/Privacy status. Remaining technical work includes FK target/action/index validation, draft ownership and persistence, evidence association shape, shared-JD authorization, result/challenge lineage, concurrency/replay, and migration design. Product Owner approval, Technical Lead validation, Security/Privacy review and implementation authorization are distinct.
+
+### 22.4 Approved requirements alignment — v1.4
+
+HF-DB-003 v1.4 is reconciled to HF-SRS-001 v2.1 and HF-US-001 v2.2. Application CV is optional at submission but required and validated before recruiter assessment; assessment CV/version provenance is exact and pinned (PO-PACK-02). Application pair nullability, key/check/trigger design and write-path enforcement remain subject to Technical Lead validation. Project name/description nullable storage is approved, and multiple project evidence rows are required, but the physical association remains unresolved. Organisation creation/initial role and comparison/ranking remain open. PO-PACK-01/02 policies are resolved; their enforcement, exceptional audit/legal access and retention remain subject to Technical Lead, Security/Privacy and QA review. Use §17's mapping against HF-DB-002 v1.5 and HF-DB-MAP-001 v2.0; proposed FKs, indexes, status constraints and RLS remain subject to Technical Lead or Security/Privacy review as applicable.
+
+**Revision:** v1.4, 17 November 2026. Updated current specification references and clarified conditional CV integrity and the approved-requirements boundary. No DDL or implementation was produced. Phase 7B Technical Lead follow-up was approved at its documented scope; separate review of this later amendment, Security/Privacy review, QA and implementation authorization remain pending.

@@ -1,3 +1,5 @@
+> **Status — Historical assessment-flow explanation; incomplete against current SRS/User Stories access and lifecycle requirements.** Not authoritative workflow or security guidance; use current requirements and Phase 8B proposals.
+
 Architecture Boundaries and Security Rules
 These are essential design constraints for implementation.
 Boundary	Rule
