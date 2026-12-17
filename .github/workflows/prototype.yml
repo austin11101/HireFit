@@ -1,0 +1,26 @@
+name: HireFit prototype checks
+on:
+  push:
+    paths:
+      - 'prototype/**'
+      - '.github/workflows/prototype.yml'
+  pull_request:
+    paths:
+      - 'prototype/**'
+      - '.github/workflows/prototype.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: prototype/web/package-lock.json
+      - run: npm ci --prefix prototype/web
+      - run: npm test --prefix prototype/web
+      - run: npm run build --prefix prototype/web
+      - run: docker compose -f prototype/compose.yaml --profile test run --build --rm tests
+      - if: always()
+        run: docker compose -f prototype/compose.yaml --profile test down --volumes

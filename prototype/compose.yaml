@@ -1,0 +1,80 @@
+name: hirefit-prototype
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: hirefit
+      POSTGRES_USER: hirefit
+      POSTGRES_PASSWORD: local-demo-only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hirefit -d hirefit"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - demo-data:/var/lib/postgresql/data
+  api:
+    build: ./backend
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_KEY: "base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+      HIREFIT_DEMO_ENABLED: "true"
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: hirefit
+      DB_USERNAME: hirefit
+      DB_PASSWORD: local-demo-only
+      SESSION_DRIVER: array
+      CACHE_STORE: array
+      QUEUE_CONNECTION: sync
+      LOG_CHANNEL: stderr
+    ports:
+      - "127.0.0.1:${HIREFIT_API_PORT:-18080}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    build: ./web
+    ports:
+      - "127.0.0.1:${HIREFIT_WEB_PORT:-15173}:80"
+    depends_on:
+      - api
+  testdb:
+    image: postgres:17-alpine
+    profiles: ["test"]
+    environment:
+      POSTGRES_DB: hirefit_test
+      POSTGRES_USER: hirefit
+      POSTGRES_PASSWORD: local-demo-only
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hirefit -d hirefit_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  tests:
+    build: ./backend
+    profiles: ["test"]
+    environment:
+      APP_ENV: testing
+      APP_KEY: "base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+      HIREFIT_DEMO_ENABLED: "true"
+      DB_CONNECTION: pgsql
+      DB_HOST: testdb
+      DB_PORT: 5432
+      DB_DATABASE: hirefit_test
+      DB_USERNAME: hirefit
+      DB_PASSWORD: local-demo-only
+      SESSION_DRIVER: array
+      CACHE_STORE: array
+      QUEUE_CONNECTION: sync
+      LOG_CHANNEL: stderr
+    command: ["php", "artisan", "test"]
+    depends_on:
+      testdb:
+        condition: service_healthy
+volumes:
+  demo-data:
