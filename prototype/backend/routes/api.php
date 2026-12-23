@@ -1,18 +1,76 @@
 <?php
 
 use App\Http\Controllers\DemoController;
+use App\Http\Controllers\CandidateProfileController;
+use App\Http\Controllers\CandidateProfileAnalysisController;
+use App\Http\Controllers\CandidateAssessmentController;
+use App\Http\Controllers\CandidateCvLibraryController;
+use App\Http\Controllers\CandidateOpportunityController;
+use App\Http\Controllers\RecruitmentController;
+use App\Http\Controllers\RecruitmentInboxController;
 use App\Http\Middleware\DemoIdentity;
+use App\Services\AccountWorkspacePolicy;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     Route::get('/health', [DemoController::class, 'health']);
-    Route::middleware(DemoIdentity::class)->group(function () {
+    $identityMiddleware = app(AccountWorkspacePolicy::class)->fixtureEnabled()
+        ? ['web', DemoIdentity::class] : [DemoIdentity::class];
+    Route::middleware($identityMiddleware)->group(function () {
+        Route::get('/candidate-profile-analysis', [CandidateProfileAnalysisController::class, 'status'])->middleware('throttle:30,1');
+        Route::post('/candidate-profile-analysis', [CandidateProfileAnalysisController::class, 'analyse'])->middleware('throttle:5,1');
+        Route::get('/inbox', [RecruitmentInboxController::class, 'index']);
+        Route::get('/inbox/notifications', [RecruitmentInboxController::class, 'notifications']);
+        Route::post('/inbox/application/{applicationId}', [RecruitmentInboxController::class, 'initiate'])->whereNumber('applicationId');
+        Route::get('/inbox/{id}', [RecruitmentInboxController::class, 'show'])->whereUuid('id');
+        Route::post('/inbox/{id}/messages', [RecruitmentInboxController::class, 'send'])->whereUuid('id');
+        Route::post('/inbox/{id}/read', [RecruitmentInboxController::class, 'read'])->whereUuid('id');
+        Route::get('/candidate-cvs', [CandidateCvLibraryController::class, 'index']);
+        Route::post('/candidate-cvs', [CandidateCvLibraryController::class, 'upload']);
+        Route::put('/candidate-cvs/current', [CandidateCvLibraryController::class, 'select']);
+        Route::put('/candidate-cvs/{key}/label', [CandidateCvLibraryController::class, 'rename']);
+        Route::get('/candidate-cv-evidence/{id}', [CandidateAssessmentController::class, 'cvEvidence'])->whereNumber('id');
+        Route::get('/candidate-job-descriptions', [CandidateAssessmentController::class, 'descriptions']);
+        Route::post('/candidate-job-descriptions', [CandidateAssessmentController::class, 'createDescription']);
+        Route::get('/candidate-assessments', [CandidateAssessmentController::class, 'index']);
+        Route::post('/candidate-assessments', [CandidateAssessmentController::class, 'create']);
+        Route::get('/candidate-assessments/{id}', [CandidateAssessmentController::class, 'show']);
+        Route::get('/candidate-profile', [CandidateProfileController::class, 'show']);
+        Route::put('/candidate-profile', [CandidateProfileController::class, 'update']);
+        Route::get('/opportunities', [CandidateOpportunityController::class, 'index']);
+        Route::get('/opportunities/{id}', [CandidateOpportunityController::class, 'show'])->whereNumber('id');
+        Route::post('/opportunities/{id}/preview', [CandidateOpportunityController::class, 'preview'])->whereNumber('id');
         Route::get('/workspace', [DemoController::class, 'workspace']);
+        Route::get('/organisation', [DemoController::class, 'organisation']);
+        Route::get('/organisation/activity', [RecruitmentController::class, 'organisationActivity']);
+        Route::put('/organisation', [DemoController::class, 'updateOrganisation']);
+        Route::get('/vacancies', [RecruitmentController::class, 'vacancies']);
+        Route::get('/vacancies/{id}', [RecruitmentController::class, 'vacancyDetails']);
+        Route::get('/vacancies/{id}/versions', [RecruitmentController::class, 'versions']);
+        Route::get('/recruiter-capabilities', [RecruitmentController::class, 'capabilities']);
+        Route::get('/recruiter-report', [RecruitmentController::class, 'reporting']);
+        Route::get('/reconsiderations', [RecruitmentController::class, 'reconsiderations']);
+        Route::post('/vacancies', [RecruitmentController::class, 'create']);
+        Route::post('/vacancies/extract', [RecruitmentController::class, 'extract']);
+        Route::put('/vacancies/{id}', [RecruitmentController::class, 'update']);
+        Route::post('/vacancies/{id}/status', [RecruitmentController::class, 'lifecycle']);
+        Route::post('/applications/{id}/shortlist', [RecruitmentController::class, 'shortlist']);
+        Route::get('/applications/{id}/history', [RecruitmentController::class, 'history']);
+        Route::get('/applications/{id}/candidate-history', [DemoController::class, 'candidateHistory'])->whereNumber('id');
+        Route::get('/notifications', [RecruitmentController::class, 'notifications']);
+        Route::post('/notifications/{id}/read', [RecruitmentController::class, 'readNotification']);
+        Route::get('/discovery-consent', [RecruitmentController::class, 'consent']);
+        Route::put('/discovery-consent', [RecruitmentController::class, 'updateConsent']);
+        Route::get('/applications/{id}/evidence', [DemoController::class, 'evidence']);
         Route::post('/applications', [DemoController::class, 'submit']);
         Route::post('/applications/{id}/cv', [DemoController::class, 'attach']);
         Route::post('/applications/{id}/assess', [DemoController::class, 'assess']);
         Route::post('/applications/{id}/reject', [DemoController::class, 'reject']);
         Route::post('/applications/{id}/review', [DemoController::class, 'review']);
         Route::post('/applications/{id}/withdraw', [DemoController::class, 'withdraw']);
+        Route::post('/applications/{id}/offer-response', [DemoController::class, 'respondToOffer']);
+        Route::post('/applications/{id}/offer-extension', [DemoController::class, 'extendOffer']);
+        Route::post('/applications/{id}/cancel', [DemoController::class, 'cancel']);
+        Route::post('/applications/{id}/reconsider', [DemoController::class, 'reconsider']);
     });
 });

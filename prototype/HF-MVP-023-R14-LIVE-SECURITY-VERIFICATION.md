@@ -1,0 +1,9 @@
+# Independent security verification
+
+R13 operator evidence included a Laravel connection and role checks. The separate Security reviewer confirmed Git exclusions but the host inspection request was interrupted during an approval wait. No evidence establishes that a reviewer appointment caused that interruption.
+
+R14 assigned a separate agent without a provisioning role. Its independent run returned no live result before interruption. The precise outstanding capability is a completed reviewer-controlled host Docker inspection and restricted Laravel session. No independent credential, database or network sign-off is recorded.
+
+The operator used Docker 29.8.2 to inspect the stopped hirefit-r11-postgres before and after the fixture. Container e177fd5011add4043b91ab2e358012a808eca7904a95eb10fe1bc874160933c0 matched R11. Image ID matched the local postgres digest sha256:bd5dfa494a5a259704365813dbfa5fa6b3e69be7348d43b547f540c730478583. The configured binding was 127.0.0.1:61398 and volume hirefit-r11-pgdata. Both backend/.env.r11 and backend/.env.r11-admin matched git check-ignore and had no git ls-files entries. No secrets were printed. No running server version, database identity, ACLs, effective privileges, registry signature or egress controls were independently confirmed in R14.
+
+For independent verification require the matching container, volume and dedicated network before connecting. Reject other network attachments, unexpected bindings, inherited connection overrides or cached config. Check role and target using r11/verify-connection.php with --env=r11 and verify read-only catalog inventory with r11/inspect-baseline.php. Confirm no access beyond the target through privilege metadata without connecting elsewhere. Check secret ACLs, daemon access and outbound isolation. Restore prior service state. Stop on drift and retain redacted results.

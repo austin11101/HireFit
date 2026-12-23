@@ -12,7 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->trustHosts(at: fn () => ['^'.preg_quote((string) parse_url(config('app.url'), PHP_URL_HOST), '/').'$'], subdomains: false);
+        $middleware->web(append: [\Illuminate\Session\Middleware\AuthenticateSession::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

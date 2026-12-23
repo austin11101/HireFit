@@ -11,13 +11,21 @@ class DemoShowcaseSeeder extends Seeder
     {
         $this->call(DemoSeeder::class);
         DB::transaction(function () {
-            $north = DB::table('demo_organisations')->where('name', 'Northstar Labs')->value('id');
-            $harbour = DB::table('demo_organisations')->where('name', 'Harbour Systems')->value('id');
+            $north = DB::table('demo_actors')->where('token_hash', hash('sha256', 'demo-riley'))->value('organisation_id');
+            $harbour = DB::table('demo_actors')->where('token_hash', hash('sha256', 'demo-jordan'))->value('organisation_id');
+            $managerHash = hash('sha256', 'demo-morgan');
+            if (!DB::table('demo_actors')->where('token_hash', $managerHash)->exists()) {
+                DB::table('demo_actors')->insert(['name' => 'Morgan · Demo manager', 'role' => 'recruiter',
+                    'organisation_id' => $north, 'token_hash' => $managerHash, 'can_manage_organisation' => true,
+                    'can_manage_vacancies' => true, 'can_review_applications' => true,
+                    'can_manage_lifecycle_exceptions' => true]);
+            }
             $vacancy = function ($org, $title) {
                 $template = DB::table('demo_vacancies')->orderBy('id')->value('requirements');
                 return DB::table('demo_vacancies')->where('organisation_id', $org)->where('title', $title)->value('id')
                     ?? DB::table('demo_vacancies')->insertGetId([
                         'organisation_id' => $org, 'title' => $title, 'requirements' => $template,
+                        'description' => 'Fictional ' . $title . ' role.', 'requirements_confirmed' => true,
                     ]);
             };
             $frontend = $vacancy($north, 'Frontend Engineer');

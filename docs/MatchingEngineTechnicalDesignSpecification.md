@@ -12,6 +12,8 @@
 | Database | PostgreSQL 18 |
 
 **Related documents:**
+- [Match Scoring Calibration and Validation](MATCH-SCORING-CALIBRATION-AND-VALIDATION.md) — proposed synthetic cases and calibration procedure.
+- [Match Scoring Research and Design](MATCH-SCORING-RESEARCH-AND-DESIGN.md) — preliminary survey findings and proposed factor mapping. Existing scoring configuration remains subject to its validation and approval gates.
 - HF-SRS-001 — Software Requirements Specification
 - HF-US-001 — User Stories and Acceptance Criteria
 - HF-BR-001 — Business Rules and Matching Engine Specification

@@ -18,25 +18,34 @@ services:
     environment:
       APP_ENV: local
       APP_DEBUG: "false"
-      APP_KEY: "base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+      APP_KEY: "${HIREFIT_APP_KEY:?Set a unique local Laravel application key}"
+      APP_URL: "${HIREFIT_FRONTEND_URL:-http://localhost:15173}"
+      FRONTEND_URL: "${HIREFIT_FRONTEND_URL:-http://localhost:15173}"
       HIREFIT_DEMO_ENABLED: "true"
+      HIREFIT_MVP_ACCESS_ENABLED: "${HIREFIT_MVP_ACCESS_ENABLED:-false}"
       DB_CONNECTION: pgsql
       DB_HOST: db
       DB_PORT: 5432
       DB_DATABASE: hirefit
       DB_USERNAME: hirefit
       DB_PASSWORD: local-demo-only
-      SESSION_DRIVER: array
-      CACHE_STORE: array
+      SESSION_DRIVER: file
+      CACHE_STORE: file
       QUEUE_CONNECTION: sync
       LOG_CHANNEL: stderr
     ports:
       - "127.0.0.1:${HIREFIT_API_PORT:-18080}:8000"
+    volumes:
+      - profile-data:/app/storage/app/private/candidate-profiles
+      - assessment-data:/app/storage/app/private/candidate-assessments
+      - cv-library-data:/app/storage/app/private/candidate-cv-library
+      - inbox-data:/app/storage/app/private/recruitment-inbox
     depends_on:
       db:
         condition: service_healthy
   web:
-    build: ./web
+    build:
+      context: ./web
     ports:
       - "127.0.0.1:${HIREFIT_WEB_PORT:-15173}:80"
     depends_on:
@@ -78,3 +87,7 @@ services:
         condition: service_healthy
 volumes:
   demo-data:
+  profile-data:
+  assessment-data:
+  cv-library-data:
+  inbox-data:

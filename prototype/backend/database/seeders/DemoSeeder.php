@@ -19,6 +19,9 @@ class DemoSeeder extends Seeder
                 return DB::table('demo_actors')->insertGetId([
                     'name' => $name, 'role' => $role, 'token_hash' => hash('sha256', $token),
                     'organisation_id' => $organisation,
+                    'can_manage_organisation' => $role === 'recruiter',
+                    'can_manage_vacancies' => $role === 'recruiter',
+                    'can_review_applications' => $role === 'recruiter',
                 ]);
             };
             $candidate = $actor('Alex Morgan', 'candidate', 'demo-alex');
@@ -36,9 +39,11 @@ class DemoSeeder extends Seeder
             ];
             $vacancy = DB::table('demo_vacancies')->insertGetId([
                 'organisation_id' => $org, 'title' => 'Backend Engineer', 'requirements' => json_encode($requirements),
+                'description' => 'Build and maintain backend services.', 'requirements_confirmed' => true,
             ]);
             DB::table('demo_vacancies')->insert([
                 'organisation_id' => $other, 'title' => 'Platform Engineer', 'requirements' => json_encode($requirements),
+                'description' => 'Build and maintain platform services.', 'requirements_confirmed' => true,
             ]);
             $cv = DB::table('demo_cv_versions')->insertGetId([
                 'candidate_id' => $candidate, 'version' => 1, 'validated' => true,

@@ -18,6 +18,10 @@ The Product Owner confirms that the Technical Lead explicitly approved Phase 7B 
 
 ## Product and functional requirements references
 
+The [Match Scoring Research and Design](MATCH-SCORING-RESEARCH-AND-DESIGN.md) document maps the supplied survey to existing scoring categories. It is a proposal for review and does not approve weights or implementation.
+
+The [Match Scoring Calibration and Validation](MATCH-SCORING-CALIBRATION-AND-VALIDATION.md) pack contains synthetic cases and a proposed calibration procedure. Independent review and production approval remain pending.
+
 | File | Current status | How to use |
 |---|---|---|
 | `docs/SoftwareRequirementsSpecification.md` (HF-SRS-001 v2.1) | Product Owner Approved 18 November 2026; QA In Progress; Security/Privacy Pending | Current requirements baseline; v2.1 records PO-PACK-02 and preserves original v2.0 history |

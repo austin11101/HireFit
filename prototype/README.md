@@ -1,61 +1,46 @@
-# HireFit local prototype
+# HireFit prototype
 
-This evolutionary prototype demonstrates a local application-to-assessment flow using fictional data. It uses Laravel 12, React, TypeScript and PostgreSQL. The scoring configuration is provisional and requires calibration and review before any real use.
+The public entry and session authentication foundations use Laravel, React and TypeScript. The separate local demonstration connects the public sign-in screen to fictional prototype accounts using synthetic records. Real Laravel accounts do not map to demo actors or organisation permissions. Do not use real candidate data or expose the demo to a network.
 
-## Start
+## Local mock sign-in
 
-Install Docker Desktop with the Compose plugin. From the repository root run
+From `prototype/web`, run `npm.cmd run demo` and open the printed loopback URL. If the default port is occupied, set `$env:SCREEN_TEST_PORT = '15183'` before running the command. Select **Sign in** on the public landing page to see all eight accounts. Addresses use the format `alex@hirefit.example.test` and the shared mock password is `HireFitDemo!`.
+
+Sign-in opens the selected account's candidate or recruiter prototype workspace. **Return to account** keeps the same session, and **Sign out** clears it. Sign out before testing a different identity. The screen-test server keeps authentication in the browser tab and serves synthetic API responses without Laravel or PostgreSQL.
+
+## Current boundaries
+
+- The isolated MVP workspace fixture uses its own SQLite file and browser session directory. Run `powershell -File prototype/verification/start-mvp-workspace-fixture.ps1` from the repository root in one shell and `npm.cmd exec -- vite --host 127.0.0.1 --port 15184 --strictPort` from `prototype/web` in another. Open `http://127.0.0.1:15184/login`. The two synthetic credentials are in the ignored local file `prototype/verification/mvp-workspace-local/accounts.json`. The fixture verifies account authentication and workspace access. The workspace screens still await their workflow integrations.
+
+- The backend currently specifies Laravel 12 and PHP ^8.2. Laravel 13 / PHP 8.5 compatibility remains to be verified.
+- The backend image starts the HTTP server only. It does not run migrations or seed data on startup. Existing demo workflows require separately authorised schema provisioning and synthetic fixtures.
+- Compose requires a unique `HIREFIT_APP_KEY` and supports `HIREFIT_FRONTEND_URL`, `HIREFIT_WEB_PORT` and `HIREFIT_API_PORT`. Set the frontend URL to the browser-visible origin, including its port. Configure `APP_URL`, mail delivery and trusted HTTPS settings for the target environment before verifying email or password recovery. The local compose configuration is not a deployment configuration.
+- Do not run Composer's `setup` script, the original test profile, migrations, seeders or `RefreshDatabase` against existing configurations. The test profile uses PostgreSQL 17 and has not been authorised as the PostgreSQL 18 assurance fixture.
+
+For local configuration, generate a fresh key with PowerShell and keep it in the current shell
 
 ```powershell
-docker compose -f prototype/compose.yaml up --build -d
-docker compose -f prototype/compose.yaml ps
+$env:HIREFIT_APP_KEY = 'base64:' + [Convert]::ToBase64String([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
 ```
 
-Open [the workspace](http://localhost:15173). The API health endpoint is at [localhost:18080/api/v1/health](http://localhost:18080/api/v1/health). The first build downloads images and dependencies. Ports bind to the local machine only. Set `HIREFIT_WEB_PORT` and `HIREFIT_API_PORT` in your shell to override occupied ports.
+The existing Compose database is not an approved verification environment. Obtain separate authorization before provisioning or running database-backed workflows.
 
-## Demonstrate the flow
+## Offline frontend checks
 
-1. Select Alex to inspect an existing fictional application.
-2. Select Riley and run an assessment. Expand evidence details to inspect the calculation inputs.
-3. Select Sam, submit without a CV and return as Riley. Assessment is unavailable until Sam attaches a validated synthetic CV.
-4. Run the assessment, attach another synthetic CV as Sam and run it again as Riley. Select earlier assessments to inspect their pinned CV record.
-5. Final rejection or candidate withdrawal removes the application from ordinary recruiter access. Candidate summaries remain available.
-6. Jordan belongs to another organisation and cannot access Northstar applications.
-
-The identity selector uses public demonstration tokens. It is intended for local simulation only. Never expose this environment to a network or use real candidate data. The attachment action creates a fixed synthetic record and performs no file upload or malware scanning.
-
-## Verify
+With Node 24 or later and dependencies installed, run from the repository root
 
 ```powershell
-docker compose -f prototype/compose.yaml --profile test run --build --rm tests
-docker compose -f prototype/compose.yaml build web
-```
-
-Frontend helper tests can run with Node 24 or later
-
-```powershell
-npm ci --prefix prototype/web
 npm test --prefix prototype/web
+npm exec --prefix prototype/web -- tsc --noEmit -p prototype/web/tsconfig.json
 ```
 
-The test database is separate and temporary. The backend tests exercise PostgreSQL constraints, authorisation, lifecycle and scoring. The web image runs TypeScript checks and the production build.
+## Design and sprint evidence
 
-Stop the services with
+- [Sprint register](HF-INTEGRATION-SPRINT-REGISTER.md)
+- [Integration report](HF-SPRINT-INTEGRATION-REPORT.md)
+- [Database impact proposal](HF-SPRINT-DATABASE-IMPACT.md)
+- [Scoring calculation reference](../docs/MATCH-SCORING-CALIBRATION-AND-VALIDATION.md#2-calculation-reference)
 
-```powershell
-docker compose -f prototype/compose.yaml down
-```
+The matching weights remain skills 30%, experience 25%, education 15%, responsibilities 20% and other criteria 10%. Missing evidence does not establish inability. The calculator uses classified evidence and does not establish qualification or make hiring decisions.
 
-The local database volume persists across restarts. To start a fresh demo, explicitly remove the project volume with `docker compose -f prototype/compose.yaml down --volumes`. This deletes the prototype database.
-
-## Design boundaries
-
-The prototype uses a small independent schema and immutable assessment snapshots. It does not implement or approve the 46-table working physical schema. The calculation follows [the working reference](../docs/MATCH-SCORING-CALIBRATION-AND-VALIDATION.md#2-calculation-reference). Requirement evidence is preclassified in fixtures. No automated CV extraction, similarity inference, external AI, ranking or hiring decisions are performed. Project counts use explicit fixture identities and retain source references. Duration counts the union of inclusive calendar days.
-
-The API is versioned under `/api/v1`. The workspace endpoint scopes applications to the current candidate or recruiter organisation. Recruiter access ends after rejection or withdrawal. Submission permits an absent CV, while assessment requires a validated version and stores a snapshot of the selected inputs. The demo permits repeated assessments and synthetic CV replacement while an application is active.
-
-The calculator keeps full precision until display, reports coverage separately and leaves overall results incomplete when any weighted category lacks an assessable requirement. Missing evidence does not establish inability. Project counts and overlapping dates have separate tested helpers. Project identity and evidence classifications require human review.
-
-## MVP path
-
-Retain the modular API, calculation tests, version provenance and interface components as candidates for reuse. Before promoting them, reconcile the schema slice with the approved physical design, replace demo authentication with reviewed identity and permission controls, implement secure file processing and retention, and complete independent QA, Security/Privacy, technical and operations reviews. Resolve outstanding product decisions and calibrate the scoring rules on authorised representative evidence. Deployment, recovery, monitoring and CI gates require separate approval.
+The prototype and its proposed persistence design require independent security, QA, technical and operational review. No production release or physical schema approval is implied.

@@ -1,0 +1,18 @@
+.public-entry { min-height: 100vh; background: radial-gradient(ellipse at 85% 12%, #d9efe8, transparent 45%), #f5f8f6; color: var(--ink); }
+.public-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px max(5vw, 20px); border-bottom: 1px solid var(--line); background: #ffffffb8; }
+.public-header nav, .public-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.public-brand { display: flex; align-items: center; gap: 9px; color: var(--ink); background: transparent; border: 0; padding: 0; font-size: 1.55rem; letter-spacing: -.05em; }
+.public-brand span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--accent); color: white; }
+.public-hero { max-width: 1200px; min-height: 65vh; display: grid; grid-template-columns: 1.5fr 1fr; align-content: center; align-items: center; gap: 30px 48px; padding: 64px 24px; }
+.public-hero h1 { font-size: clamp(2.6rem, 6vw, 5rem); max-width: 700px; }
+.public-lead { font-size: clamp(1rem, 2vw, 1.3rem); color: var(--muted); margin: 18px 0 24px; max-width: 540px; }
+.public-card { background: white; border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 4vw, 36px); box-shadow: 0 12px 32px #18343a0c; display: grid; gap: 14px; }
+.public-card p { color: var(--muted); }
+.public-hero > .link-button { justify-self: start; }
+.public-form-wrap { max-width: 520px; padding: 48px 20px; }
+.public-card form, .public-card form label { display: grid; gap: 8px; }
+.public-card form { gap: 16px; }
+.public-card form label { font-size: .9rem; font-weight: 600; }
+.public-card input:focus-visible { outline: 3px solid #d48b26; outline-offset: 2px; }
+.public-card [role='alert'] { color: #97352a; }
+@media (max-width: 700px) { .public-hero { grid-template-columns: 1fr; padding-top: 36px; } .public-header { flex-wrap: wrap; } }

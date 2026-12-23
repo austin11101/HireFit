@@ -1,7 +1,15 @@
 <?php
 
 return [
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:15173'),
     'demo_enabled' => (bool) env('HIREFIT_DEMO_ENABLED', false),
+    'mvp_access_enabled' => (bool) env('HIREFIT_MVP_ACCESS_ENABLED', false),
+    'mvp_workspace_fixture' => (bool) env('HIREFIT_MVP_WORKSPACE_FIXTURE', false),
+    'candidate_profile_path' => env('HIREFIT_PROFILE_PATH', storage_path('app/private/candidate-profiles')),
+    'candidate_assessment_path' => env('HIREFIT_ASSESSMENT_PATH', storage_path('app/private/candidate-assessments')),
+    'candidate_cv_library_path' => env('HIREFIT_CV_PATH', storage_path('app/private/candidate-cv-library')),
+    'messaging_path' => env('HIREFIT_INBOX_PATH', storage_path('app/private/recruitment-inbox')),
+    'cv_max_bytes' => 5 * 1024 * 1024,
 
     /*
     |--------------------------------------------------------------------------

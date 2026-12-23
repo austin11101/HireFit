@@ -30,6 +30,8 @@ export type Assessment = {
   id: number
   cvVersionId: number
   configurationVersion: string
+  vacancyVersion?: number | null
+  processingStatus?: string
   createdAt: string
   result: Result
 }
@@ -42,11 +44,16 @@ export type Application = {
   cv_version_id: number | null
   cv_version: number | null
   validated: boolean | null
+  shortlisted?: boolean
+  offer_deadline?: string | null
   assessments: Assessment[]
+  created_at?: string
+  updated_at?: string
 }
 export type Workspace = {
-  actor: { name: string; role: 'candidate' | 'recruiter' }
+  actor: { name: string; role: 'candidate' | 'recruiter'; canManageLifecycleExceptions?: boolean }
   applications: Application[]
-  vacancies: { id: number; title: string }[]
+  vacancies: { id: number; title: string; status?: string }[]
   cvVersions: { id: number; version: number; validated: boolean }[]
+  currentCvId?: number | null
 }
